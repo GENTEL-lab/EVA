@@ -21,7 +21,7 @@ class AIDOAdapter(BaseAdapter):
 
     def setup_environment(self):
         """Check AIDO script"""
-        compute_script = '/data/yanjie_huang/rna_benchmark/benchmark_rnagen/scripts/huggingface/compute_aido_ll.py'
+        compute_script = 'rna_benchmark/benchmark_rnagen/scripts/huggingface/compute_aido_ll.py'
 
         if not os.path.exists(compute_script):
             raise FileNotFoundError(f"AIDO script not found: {compute_script}")
@@ -45,7 +45,7 @@ class AIDOAdapter(BaseAdapter):
         print(f"Loaded {len(sequences)} sequences from {fasta_path}")
 
         # Get compute script path
-        compute_script = '/data/yanjie_huang/rna_benchmark/benchmark_rnagen/scripts/huggingface/compute_aido_ll.py'
+        compute_script = 'rna_benchmark/benchmark_rnagen/scripts/huggingface/compute_aido_ll.py'
 
         # Create temporary output file
         with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as tmp_output:
@@ -54,7 +54,7 @@ class AIDOAdapter(BaseAdapter):
         try:
             # Call AIDO script
             python_path = self.config.get('python_path', '/usr/bin/python3')
-            project_root = self.config.get('project_root', '/data/yanjie_huang/biollm_benchmark/model/AIdo.RNA/ModelGenerator-main')
+            project_root = self.config.get('project_root', 'biollm_benchmark/model/AIdo.RNA/ModelGenerator-main')
 
             # Set environment to disable output buffering for real-time progress
             env = os.environ.copy()
@@ -69,7 +69,7 @@ class AIDOAdapter(BaseAdapter):
                 python_path,
                 compute_script,
                 '--fasta', fasta_path,
-                '--model_path', self.config.get('model_path', '/data/yanjie_huang/biollm_benchmark/model/AIdo.RNA/model-weight'),
+                '--model_path', self.config.get('model_path', 'biollm_benchmark/model/AIdo.RNA/model-weight'),
                 '--device', device,
                 '--normalize-by-length',
                 '--batch-size', str(batch_size)

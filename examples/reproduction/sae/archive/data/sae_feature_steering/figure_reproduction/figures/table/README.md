@@ -15,7 +15,7 @@ Builds the paper table of SAE feature-steering success rates on structure-switch
 ## Rebuild
 
 ```bash
-cd /path/to/yanjie/figures/table
+cd /path/to/figure_reproduction/figures/table
 python3 build_table.py
 ```
 

@@ -20,8 +20,8 @@ use_direction_tokens: true   # 是否使用方向标记（5/3）
 # Stage 1: 条件序列生成评估
 stage1:
   # 数据配置
-  data_file: "/rna-multiverse/data/training_datasets/val_new/validation_100k_new.fa"
-  lineage_file: "/rna-multiverse/data/training_data/lineage_greengenes.tsv"
+  data_file: "workspace/data/training_datasets/val_new/validation_100k_new.fa"
+  lineage_file: "tools/utils/data/lineage_greengenes.tsv"
 
   # 模式配置
   mode: "generation"  # 序列生成模式
@@ -36,8 +36,8 @@ stage1:
 # Stage 2: 条件序列补全评估
 stage2:
   # 数据配置
-  data_file: "/rna-multiverse/data/training_datasets/16types_50percent_split/16types_50percent_split_val.fa"
-  lineage_file: "/rna-multiverse/data/training_data/lineage_greengenes.tsv"
+  data_file: "workspace/data/training_datasets/16types_50percent_split/16types_50percent_split_val.fa"
+  lineage_file: "tools/utils/data/lineage_greengenes.tsv"
 
   # 模式配置
   mode: "completion"  # 序列补全模式 (span infilling)

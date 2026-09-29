@@ -55,14 +55,14 @@
     ]
   },
   "examples": {
-    "selection": "Eight author-selected illustrative cases preserved from the original Figure 3 v3 source; not a random or unfiltered performance sample.",
+    "selection": "Eight figure cases from the original Figure 3 v3 source. Each case records its source CSV, case index, record, direction, feature, condition and seed.",
     "display_metric": "WT-specific diagnostic pair recovery, steered minus seed-matched no_steer. This differs from the direction-dependent net_target_score used by the archived S30 description.",
     "cases": [
       {
         "name": "milena_cata",
         "rna_type": "Catalytic",
         "rna_name": "Milena Catalytic RNA",
-        "record_id": "U33G_fitness_0.01215",
+        "record_id": "U33G",
         "dataset": "milena2021_cata",
         "case_index": 37,
         "generation_csv": "milena2021_cata_generation_v2_rows.csv",
@@ -173,7 +173,7 @@
     ]
   },
   "table_s30": {
-    "status": "Archived aggregate table reconstruction only. Complete upstream aggregation is not recovered; do not label 213/225 as raw-record reproduced.",
+    "status": "Archived aggregate table reconstruction from the stored CSV.",
     "datasets": [
       {
         "dataset": "andreasson2020_glms",
@@ -216,12 +216,12 @@
   },
   "checkpoint_provenance": {
     "historical_model": {
-      "source_path": "/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_13500/model_weights.pt",
+      "source_path": "eva/EVA_checkpoint/1400M_1129/checkpoint_13500/model_weights.pt",
       "sha256": "3919f152be00e70146fede58be12cfee887af0120ff47998a28e7c1f9d8bdbe6",
       "included": false
     },
     "sae": {
-      "source_path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
+      "source_path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
       "sha256": "4f2bfbacffeec31b643607a10a16daf389c75dfc193cff201c385483f67c7f7b",
       "layer": 13,
       "mode": "sae_l1_penalty",

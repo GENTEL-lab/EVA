@@ -1,6 +1,6 @@
 {
   "purpose": "Synthetic engineering validation of recovered single-expert implementation; not a new paper-scale training run",
-  "environment": "eva-rebuttal-clean:20260905 container on EVA2; CPU; network disabled",
+  "environment": "CPU container on EVA2; network disabled",
   "command": "python scripts/check_dense_control.py -v",
   "tests": {
     "forward_gradient_update_exact_save_reload": "passed",

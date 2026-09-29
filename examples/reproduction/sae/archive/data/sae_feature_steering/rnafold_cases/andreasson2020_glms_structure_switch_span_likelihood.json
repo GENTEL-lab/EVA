@@ -6664,10 +6664,10 @@
   "args": {
     "feature_scan_json": "data/sae_feature_steering/rnafold_cases/andreasson2020_glms_structure_switch_feature_scan_top3.json",
     "out_prefix": "data/sae_feature_steering/rnafold_cases/andreasson2020_glms_structure_switch_span_likelihood",
-    "checkpoint": "/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_13500",
-    "sae": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
+    "checkpoint": "eva/EVA_checkpoint/1400M_1129/checkpoint_13500",
+    "sae": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
     "sae_mode": "auto",
-    "eva_root": "/data/yanjie_huang/enzyme1_server/eva/EVA1",
+    "eva_root": "eva/EVA1",
     "model_code_path": null,
     "extra_site_packages": "",
     "device": "cuda:0",

@@ -56,7 +56,8 @@ class LineageEvaluator(BaseEvaluator):
 def main():
     parser = argparse.ArgumentParser(description='Lineage模型评估')
     parser.add_argument('--checkpoint-path', type=str, required=True)
-    parser.add_argument('--config', type=str, default='/rna-multiverse/training/eval/configs/lineage_eval_config.yaml')
+    _default_config = Path(__file__).resolve().parent.parent / 'configs' / 'lineage_eval_config.yaml'
+    parser.add_argument('--config', type=str, default=str(_default_config))
     parser.add_argument('--device', type=str, default='cuda')
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--num-workers', type=int, default=2)

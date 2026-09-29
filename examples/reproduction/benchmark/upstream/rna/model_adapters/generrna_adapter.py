@@ -49,7 +49,7 @@ class GenerRNAAdapter(BaseAdapter):
         # Get wrapper script path
         scripts_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         wrapper_script = os.path.join(
-            '/data/yanjie_huang/rna_benchmark/benchmark_rnagen/scripts/generrna',
+            'rna_benchmark/benchmark_rnagen/scripts/generrna',
             'compute_generrna_scores_conda.py'
         )
 

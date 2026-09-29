@@ -1,0 +1,7 @@
+{
+  "datasets": 20,
+  "n": 13701,
+  "mean_signed": 0.43739877102525426,
+  "mean_absolute": 0.45791414156970023,
+  "maximum_absolute_difference": 1.1102230246251565e-16
+}

@@ -83,7 +83,10 @@ validate later changes; current CPU checks run separately in GitHub Actions.
 ## Representative benchmark result
 
 The complete 135-sequence Milena inference workflow produced a Spearman
-correlation of **0.84**, reported to two decimal places.
+correlation of **0.84**, reported to two decimal places. Its full-precision
+value is 0.8394237924835843; the archived reference is 0.8360456283218484
+(difference 0.0033781641617359748). Both round to 0.84, while the vectors and
+full-precision metrics differ.
 
 [Reproduction](REPRODUCTION.md) describes the workflow and optional
 `--strict-reference` check. [Expected outputs](../examples/reproduction/milena_14b/expected/README.md)
@@ -101,7 +104,52 @@ provide the saved predictions, measurements and execution records.
 - Some figure-specific input/command mappings and complete SAE generation
   outputs remain outside the bundled reproducible workflows.
 
-The [six reviewer requirements](REVIEWER_REQUIREMENTS.md) and
-[paper workflow table](PAPER_WORKFLOWS.md) identify the evidence and remaining
-scope. Historical notes are dated background records; use current guides
+The [software workflow coverage](PAPER_WORKFLOWS.md#software-workflow-coverage)
+and paper workflow table identify the evidence and remaining scope. Historical notes are dated background records; use current guides
 for present software behavior.
+
+## Earlier source validation: September 5, 2026
+
+This record describes the source-recovery snapshot based on commit
+`07f4cb523ed5053f1ac11d79e4c524167b00bbdd`. At that time the repair was local and
+unreleased. Subsequent publication and clean-build validation are recorded in
+the dated sections above; the earlier pending status does not describe the
+current release.
+
+The existing validation runtime used Python 3.11, PyTorch 2.5.1+cu124,
+Transformers 4.55.0, NumPy 2.0.2, FlashAttention 2.6.3, MegaBlocks 0.7.0,
+SciPy 1.14.1 and ViennaRNA 2.7.0. This records the installed environment;
+the current [installation guide](INSTALLATION.md) describes the supported build
+and its PyTorch SDPA attention implementation.
+
+| Historical check | Evidence and scope |
+|---|---|
+| Historical EVA-1.4B Milena inference | All 135 records scored. Both correlations round to 0.84. |
+| Synthetic training | Trainer setup, forward/backward, two optimizer steps and exact DCP/PT save/reload exercised; current commands are in [Reproduction](REPRODUCTION.md#additional-training-and-steering-checks). |
+| SAE training and steering | Small 21M/layer-1 training checks and a separate historical 1.4B/layer-13 Pepper check. The latter reproduced the recorded no-steer/0x sequences, structures and scores, with 238 loaded tensors verified. [SAE reproduction](SAE_REPRODUCTION.md) defines the single-case scope. |
+| Essentiality | CPU recomputation of ten 95,538-record position groups and the corrected GC join; input dependencies and differences are in [Essentiality reproduction](ESSENTIALITY_REPRODUCTION.md). |
+| Comparison interface | Tiny random RNA-MLM forward/save/reload and protocol/input validation; execution on released competitor weights is a separate validation. |
+
+The recovery records cover 93 benchmark source/data files, 42 additional
+historical 1.4B files and 110 SAE source/data files, plus the essentiality
+manifest. Historical code retains its archived behavior. The earlier
+nine-candidate inventory and later local 49-label coverage inventory describe
+different snapshots, not completed model benchmarks. The OpenRNA revision
+`103c79aab4d625828721a25ab98be51763c326bb` identifies the public dataset snapshot;
+it does not reconstruct the training split of every historical run.
+
+Local delivery evidence was recorded under
+`code_revision/validation_20260905_round2/`: `eva_repair.patch`,
+`repair_manifest.json` and `clean_delivery_verification.json` describe reconstruction
+of the source ZIP from the baseline; `full_regression_final.log` records the
+existing-image suite. These delivery files are not bundled public downloads in
+this checkout. The current public archive identities and later clean-image
+results are listed above. Historical pending clean-build, dense-source,
+ProGen3-source and code-DOI statements are superseded by those dated records and
+by [Dense control](DENSE_CONTROL.md) and the
+[ProGen3 source index](BENCHMARK_ENTRY_INDEX.md#progen3-source-identity).
+
+For a new image validation, the run record includes the completed build, image
+identity, installed dependency versions, `pip check`, entry-point checks and
+test results for the same source snapshot. Source integrity, software execution
+and agreement with a historical numerical result are recorded separately.

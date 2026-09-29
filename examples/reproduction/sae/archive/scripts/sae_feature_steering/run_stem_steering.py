@@ -121,7 +121,7 @@ def build_hairpin_stem_probe(tokenizer, stem5, stem3, loop, steer_char_idx, args
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", default="/eva/checkpoint/glm")
-    parser.add_argument("--sae", default="/data/yanjie_huang/rna_benchmark/interpretability/DSSR_sequences/sae_evo2_online_1400M/sae_final.pt")
+    parser.add_argument("--sae", default="rna_benchmark/interpretability/DSSR_sequences/sae_evo2_online_1400M/sae_final.pt")
     parser.add_argument("--eva-root", default="/eva")
     parser.add_argument("--model-code-path", default=None)
     parser.add_argument("--device", default="cuda:0")
@@ -131,7 +131,7 @@ def main():
     parser.add_argument("--scales", default="0,0.5,1,1.5,2,2.5")
     parser.add_argument("--num-probes", type=int, default=20)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--out-prefix", default="/data/yanjie_huang/eva/EVA1/data/sae_feature_steering/stem_steering/result")
+    parser.add_argument("--out-prefix", default="eva/EVA1/data/sae_feature_steering/stem_steering/result")
     parser.add_argument("--patch-mode", default="delta", choices=["delta", "reconstruct"])
     parser.add_argument("--scale-source", default="feature_max", choices=["current", "constant", "feature_max"])
     parser.add_argument("--clamp-value", type=float, default=1.0)

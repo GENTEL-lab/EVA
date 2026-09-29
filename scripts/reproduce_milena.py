@@ -1,7 +1,7 @@
 """Fresh, version-bound EVA-1.4B CLM scoring of the current 135-row Milena assay.
 
 Uses the bundled historical implementation and its recorded sum-score protocol.
-Current labels are author-confirmed; archive metadata is not used as ground truth.
+Current labels are author-confirmed.
 """
 from __future__ import annotations
 import argparse

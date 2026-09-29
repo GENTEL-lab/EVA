@@ -72,11 +72,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--layer", type=int, default=13)
     p.add_argument(
         "--mrna-file",
-        default="/data/yanjie_huang/rna_benchmark/interpretability/DSSR_final_model/mRNA_design/all_mRNA.py",
+        default="rna_benchmark/interpretability/DSSR_final_model/mRNA_design/all_mRNA.py",
     )
     p.add_argument(
         "--activation-dir",
-        default="/data/yanjie_huang/rna_benchmark/interpretability/DSSR_final_model/mRNA_design_evo2_penalty_no_prefix",
+        default="rna_benchmark/interpretability/DSSR_final_model/mRNA_design_evo2_penalty_no_prefix",
     )
     p.add_argument("--features", default="5UTR:1998,CDS:4512,3UTR:6236")
     p.add_argument("--scales", default="0,0.5,1,1.5,2,2.5")

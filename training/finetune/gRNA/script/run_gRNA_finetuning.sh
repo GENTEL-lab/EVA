@@ -338,7 +338,7 @@ main() {
     log_info "训练将输出到:"
     log_info "  - 日志文件(宿主机): $LOG_FILE"
     log_info "  - 日志文件(容器): $(host_to_container_path "$LOG_FILE")"
-    log_info "  - 模型检查点(宿主机): ${LOG_DIR/data\/yanjie_huang\/eva\/EVA1/eva}"
+    log_info "  - 模型检查点(宿主机): $LOG_DIR"
     log_info "  - 模型检查点(容器): /eva/temp/test_result/fintune_grna_m16"
     echo ""
 }

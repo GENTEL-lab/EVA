@@ -171,7 +171,7 @@ def main():
             f'cd /rna-multiverse/rnagen && '
             f'python3 /rna-multiverse/benchmark_protein_dms/scripts/compute_batch_dms_in_docker.py '
             f'{container_files_list} '
-            f'{args.model_path.replace("/data4/huangyanjie/rna_benchmark", "/rna-multiverse")} '
+            f'{("/rna-multiverse/" + args.model_path.split("rna_benchmark/", 1)[1]).strip() if "rna_benchmark/" in args.model_path else args.model_path} '
             f'{args.device} '
             f'{container_output_dir} '
             f'{args.reduce_method} '

@@ -1,11 +1,11 @@
 2026-06-01 18:24:37,656 | INFO | ========================================================================
 2026-06-01 18:24:37,656 | INFO | EVA SAE training
-2026-06-01 18:24:37,656 | INFO | repo_root: /data/yanjie_huang/eva/EVA1
+2026-06-01 18:24:37,656 | INFO | repo_root: eva/EVA1
 2026-06-01 18:24:37,656 | INFO | mode: sae_l1_penalty
-2026-06-01 18:24:37,656 | INFO | config: /data/yanjie_huang/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/scripts/../configs/config_sae_l1_penalty_full_1400M.yaml
-2026-06-01 18:24:37,656 | INFO | checkpoint: /data/yanjie_huang/eva/EVA_checkpoint/1400M_1129/checkpoint_13500
-2026-06-01 18:24:37,656 | INFO | fasta: /data/yanjie_huang/rna_benchmark/interpretability/DSSR_sequences/train_30M_sqrt_s42_50only.fa
-2026-06-01 18:24:37,656 | INFO | output: /data/yanjie_huang/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints
+2026-06-01 18:24:37,656 | INFO | config: eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/scripts/../configs/config_sae_l1_penalty_full_1400M.yaml
+2026-06-01 18:24:37,656 | INFO | checkpoint: eva/EVA_checkpoint/1400M_1129/checkpoint_13500
+2026-06-01 18:24:37,656 | INFO | fasta: rna_benchmark/interpretability/DSSR_sequences/train_30M_sqrt_s42_50only.fa
+2026-06-01 18:24:37,656 | INFO | output: eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints
 2026-06-01 18:24:37,656 | INFO | seed: 42 deterministic: True
 2026-06-01 18:24:37,656 | INFO | device: cuda:7
 2026-06-01 18:24:37,656 | INFO | ========================================================================
@@ -363,7 +363,7 @@
 2026-06-01 18:33:09,848 | INFO | FASTA progress: records_seen=29600000 normalized=29600000 kept=29600000/30000000
 2026-06-01 18:33:13,177 | INFO | FASTA progress: records_seen=29800000 normalized=29800000 kept=29800000/30000000
 2026-06-01 18:33:16,625 | INFO | FASTA finished: records_seen=30000000 normalized=30000000 kept=30000000/30000000
-2026-06-01 18:33:37,352 | INFO | Loaded 30000000 sequences from /data/yanjie_huang/rna_benchmark/interpretability/DSSR_sequences/train_30M_sqrt_s42_50only.fa
+2026-06-01 18:33:37,352 | INFO | Loaded 30000000 sequences from rna_benchmark/interpretability/DSSR_sequences/train_30M_sqrt_s42_50only.fa
 2026-06-01 18:35:00,834 | INFO | Step 1000 | loss=0.0586 mse=0.0521 l1=0.8157 lr=1.00e-04
 2026-06-01 18:35:56,818 | INFO | Step 2000 | loss=0.0159 mse=0.0035 l1=0.7773 lr=1.00e-04
 2026-06-01 18:36:52,755 | INFO | Step 3000 | loss=0.0184 mse=0.0024 l1=0.6669 lr=1.00e-04

@@ -23,13 +23,13 @@ from tqdm import tqdm
 from safetensors.torch import load_file
 
 # Add ModelGenerator to path
-MODELGENERATOR_PATH = "/data4/huangyanjie/rna_benchmark/interpretability/AIdo.RNA/ModelGenerator-main"
+MODELGENERATOR_PATH = "rna_benchmark/interpretability/AIdo.RNA/ModelGenerator-main"
 sys.path.insert(0, MODELGENERATOR_PATH)
 
 from modelgenerator.huggingface_models.rnabert import RNABertModel, RNABertConfig, RNABertTokenizer
 
 # Default model path
-DEFAULT_MODEL_PATH = "/data4/huangyanjie/rna_benchmark/interpretability/AIdo.RNA/model-weight"
+DEFAULT_MODEL_PATH = "rna_benchmark/interpretability/AIdo.RNA/model-weight"
 
 
 def load_aido_model(model_path, device):

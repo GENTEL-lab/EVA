@@ -11,7 +11,7 @@ import csv
 from pathlib import Path
 from collections import defaultdict
 
-DATA_DIR = Path("/data/yanjie_huang/enzyme1_server/eva/EVA1/data/sae_feature_steering/rnafold_cases")
+DATA_DIR = Path("eva/EVA1/data/sae_feature_steering/rnafold_cases")
 
 def load_steering_csv(path):
     """Load steering results from CSV."""

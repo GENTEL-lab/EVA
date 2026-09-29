@@ -16,12 +16,10 @@ python scripts/reproduce_essentiality.py \
   --output /path/to/new/essentiality-results
 ```
 
-The original source root is currently available on `EVA_a100` at
-`/data/yanjie_huang/enzyme1_server/eva/EVA1`. It is not a public dataset URL.
 The required dataset checksum and directory layout are in
 `examples/reproduction/essentiality/source_manifest.json`. The input contains 95,538 CDS
-records from five species; these records must not be described as 95,538 unique
-genes without resolving transcript and duplicate-annotation identifiers.
+records from five species. The unit is a CDS record; unique-gene counts depend
+on transcript and duplicate-annotation resolution.
 
 The input SHA256 is fixed. Missing files, mismatching metadata, different labels,
 duplicate/missing row indices, incomplete shards, wrong positions or mutations,
@@ -83,23 +81,24 @@ overwrite each other.
 The GC numerator is G+C, and the denominator is the full original sequence
 length, including ambiguous nucleotide symbols, matching the historical GC
 definition. This correction is a data-association fix, not a change to EVA
-scores. It requires transparent reconciliation of any manuscript/source-data
-panel using the old GC baseline before publication.
+scores. Panels using the historical join correspond to AUROC 0.5705016099;
+panels using the verified record-level join correspond to 0.5661303208. The
+applicable join and value should be identified with each panel.
 
 ## Keep protocols and artifacts distinct
 
 1. **Main essentiality experiment:** existing `delta_ll_results_*_8192.json`
    scores are recomputed separately. The original data-building and main EVA
    inference entrypoints have not yet been recovered; the positional-ablation
-   runner is not a substitute. The manuscript's near-5′ UAA×5 perturbation must
-   not be conflated with the position-ablation cassette.
+   runner addresses a separate protocol. The manuscript's near-5′ UAA×5
+   perturbation differs from the position-ablation cassette below.
 2. **Position ablation:** raw JSONL records explicitly use the 15-nt cassette
    `UAAUAAUAAUAGUGA`, inserted at `int(min(length,8192) * ratio)`, bounded away
    from the ends. WT and mutant scores are summed next-token log-likelihoods,
    including direction and end tokens. The recovered lineage-fixed source
    constructs `<bos>5|lineage|sequence3<eos>`, with no RNA-type token. Its comments
-   and historical README describe a different ordering; do not copy that
-   description as the actual implementation.
+   and historical README describe a different ordering; the ordering above
+   follows the recovered implementation.
 3. **Length limit:** the recovered runner truncates raw nucleotides to 8,192
    before adding lineage/direction tokens and the mutation. It does not enforce
    a final 8,192-token input length. There are 311 source records above 8,192 nt.
@@ -121,4 +120,5 @@ panel using the old GC baseline before publication.
 The older `organized_position_ablation` results use a different scoring setup.
 Directories named `*_full` contain partial early runs. Neither is selected by the
 new recomputation entrypoint. Recovered original scripts under `archive/` retain
-historical defects for audit only and must not be executed as release commands.
+historical behavior for source inspection; use the portable entry point above
+for the documented recomputation.

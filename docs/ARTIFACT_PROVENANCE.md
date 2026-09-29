@@ -1,6 +1,6 @@
 # Manuscript artifact correspondence
 
-The author confirmed on September 9, 2026 that the released checkpoint and dataset files listed below were used in the manuscript. This document maps the named manuscript resources to immutable public snapshots and the accompanying file-level inventory. The confirmation establishes paper-use correspondence; checksum evidence establishes file identity.
+The author confirmed on September 9, 2026 that the released checkpoint and dataset files listed below were used in the manuscript. This document maps the named manuscript resources to immutable public snapshots and the accompanying file-level inventory. Paper-use correspondence is an author declaration. File identity is checked separately by revision and checksum; reconstruction of individual historical runs requires their run records.
 
 ## Models and training data
 

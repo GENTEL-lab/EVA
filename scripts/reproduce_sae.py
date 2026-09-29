@@ -20,7 +20,7 @@ from pathlib import Path
 DEFAULT_BUNDLE = Path(__file__).resolve().parents[1] / "examples" / "reproduction" / "sae"
 DATA = Path("archive/data/sae_feature_steering")
 CASES = DATA / "rnafold_cases"
-TABLE = DATA / "yanjie/figures/table"
+TABLE = DATA / "figure_reproduction/figures/table"
 
 
 def read_json(path):
@@ -172,7 +172,7 @@ def likelihood(bundle, output, protocol, plot=False):
         f"Nonzero steering scales only. Positive tests: {result['positive_n']}/{result['n']}; "
         f"Wilcoxon W={w:.0f}, p={p:.1e}; Cohen's d={d:.2f}."
     )
-    svg = (bundle / DATA / "yanjie/figures/likelihood_causal_manipulation.svg").read_text()
+    svg = (bundle / DATA / "figure_reproduction/figures/likelihood_causal_manipulation.svg").read_text()
     if result["original_display_text"] not in svg:
         raise ValueError("Computed display text does not match the archived SVG")
     expected = protocol["likelihood"]["expected"]
@@ -373,12 +373,12 @@ def examples(bundle, output, protocol, manifest):
             "name": item["name"], "selection": item,
             "reference_case": case, "no_steer": baseline, "steered": steered,
         })
-    write_csv(output / "author_selected_examples.csv", result)
-    write_json(output / "author_selected_examples_sequences.json", sequences)
-    archived_figure = bundle / DATA / "yanjie/figures/figure3_multi_rna_v3.svg"
-    shutil.copyfile(archived_figure, output / "author_selected_examples.archived.svg")
+    write_csv(output / "structure_examples.csv", result)
+    write_json(output / "structure_examples_sequences.json", sequences)
+    archived_figure = bundle / DATA / "figure_reproduction/figures/figure3_multi_rna_v3.svg"
+    shutil.copyfile(archived_figure, output / "structure_examples.archived.svg")
     report = {
-        "status": "eight_author_selected_examples_bound_to_unique_raw_records",
+        "status": "eight_structure_examples_bound_to_unique_raw_records",
         "selection": protocol["examples"]["selection"],
         "display_metric": protocol["examples"]["display_metric"],
         "zero_scale": "0x clamps the selected feature to zero (ablation), not no_steer.",

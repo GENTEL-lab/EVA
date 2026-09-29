@@ -4,7 +4,7 @@ This supplement identifies the released EVA model files, OpenRNA data files, and
 
 ## Author confirmation
 
-On 2026-09-09, the author confirmed that these released checkpoint and dataset files were used in the manuscript. This attestation supplies the paper-use correspondence; checksum evidence remains recorded separately. The comments below about historical reconstruction describe the scope of the independent file audit, not an absence of author confirmation.
+On 2026-09-09, the author confirmed that these released checkpoint and dataset files were used in the manuscript. This records the declared paper-use correspondence. Revisions and checksums identify files; individual historical runs require their own execution records.
 
 ## Connection to the manuscript
 

@@ -14,8 +14,8 @@ import sys
 import argparse
 from pathlib import Path
 
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1')
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1/scripts/sae_feature_steering')
+sys.path.insert(0, 'eva/EVA1')
+sys.path.insert(0, 'eva/EVA1/scripts/sae_feature_steering')
 
 import torch
 from collections import defaultdict

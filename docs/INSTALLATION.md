@@ -4,6 +4,10 @@ Use the complete source checkout for paper workflows. The Python wheel includes
 `eva` and the inference CLIs; training scripts, notebooks and benchmark inputs
 are source-checkout resources.
 
+Large local datasets, checkpoints and run logs default to the `workspace/`
+directory (override with `EVA_WORKSPACE`). Bundled third-party terms (for example
+AlphaFold 3 outputs and fonts) are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Choose an environment
 
 | Task | Environment | What is verified |
@@ -131,3 +135,12 @@ on your target cluster before relying on it:
 scripts/docker/smoke_test.sh docker eva:local
 scripts/docker/smoke_test.sh singularity eva_latest.sif
 ```
+
+## Saved training-evaluation analysis
+
+`training/eval/scripts/analyze_results.py` reads saved checkpoint metrics and
+requires pandas, seaborn and scikit-learn. The Docker recipe pins pandas 2.2.3,
+seaborn 0.13.2 and scikit-learn 1.5.2. In an existing compatible isolated runtime,
+install the `.[notebook]` extra for this analysis entry. Its CLI, JSON/CSV loading
+and summary statistics have regression checks; it analyzes saved metrics rather
+than running a new model evaluation. Third-party model runtimes remain separate.

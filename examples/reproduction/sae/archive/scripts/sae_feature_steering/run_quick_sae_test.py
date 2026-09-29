@@ -6,7 +6,7 @@ Run this in your conda environment with:
   conda run -n 70_RNAVerse python run_quick_sae_test.py [options]
 
 Or add your conda path explicitly:
-  /home/huangyanjie/miniconda3/envs/70_RNAVerse/bin/python run_quick_sae_test.py [options]
+  python run_quick_sae_test.py [options]
 
 This script tests multiple SAE checkpoints on Domingo case 3 to compare steering effects.
 """
@@ -17,9 +17,9 @@ import sys
 from pathlib import Path
 
 # Add EVA paths
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1')
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1/scripts/sae_feature_steering')
-sys.path.insert(0, '/home/huangyanjie/miniconda3/envs/70_RNAVerse/lib/python3.11/site-packages')
+sys.path.insert(0, 'eva/EVA1')
+sys.path.insert(0, 'eva/EVA1/scripts/sae_feature_steering')
+sys.path.insert(0, 'site-packages')
 
 from eva_glm_sae_steering_fig6 import (
     load_model, load_sae, build_prompt, forward_with_steer,
@@ -30,31 +30,31 @@ from eva_glm_sae_steering_fig6 import (
 SAE_CONFIGS = {
     # Layer 13 SAEs
     "layer13_step200000": {
-        "path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
+        "path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
         "layer": 13,
     },
     # Layer 23 SAEs
     "layer23_step60000": {
-        "path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23/checkpoints/checkpoint_step60000.pt",
+        "path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23/checkpoints/checkpoint_step60000.pt",
         "layer": 23,
     },
     "layer23_stable_step100000": {
-        "path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23_stable_lr3e-5_l1x3_noresample/checkpoints/checkpoint_step100000.pt",
+        "path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23_stable_lr3e-5_l1x3_noresample/checkpoints/checkpoint_step100000.pt",
         "layer": 23,
     },
     "layer23_stable_step160000": {
-        "path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23_stable_lr3e-5_l1x3_noresample/checkpoints/checkpoint_step160000.pt",
+        "path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23_stable_lr3e-5_l1x3_noresample/checkpoints/checkpoint_step160000.pt",
         "layer": 23,
     },
     # From rna_benchmark
     "rna_benchmark_layer13": {
-        "path": "/data/yanjie_huang/enzyme1_server/rna_benchmark/interpretability/DSSR_sequences/sae_evo2_online_1400M/sae_final.pt",
+        "path": "rna_benchmark/interpretability/DSSR_sequences/sae_evo2_online_1400M/sae_final.pt",
         "layer": 13,
     },
 }
 
 # EVA Checkpoint
-EVA_CHECKPOINT = "/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
+EVA_CHECKPOINT = "eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
 
 # Domingo Case 3 details
 CASE_3 = {
@@ -80,7 +80,7 @@ def run_steering_test(sae_name, sae_config, case, scales, device):
         model, tokenizer = load_model(
             argparse.Namespace(
                 checkpoint=EVA_CHECKPOINT,
-                eva_root="/data/yanjie_huang/enzyme1_server/eva/EVA1",
+                eva_root="eva/EVA1",
                 model_code_path=None,
                 device=device,
                 extra_site_packages=""

@@ -44,7 +44,7 @@ from tqdm import tqdm
 @dataclass
 class ERNIERNAConfig:
     """ERNIE-RNA配置"""
-    ernie_rna_path: str = "/data4/huangyanjie/rna_benchmark/ERNIE-RNA"
+    ernie_rna_path: str = "rna_benchmark/ERNIE-RNA"
     max_seq_length: int = 1022  # ERNIE-RNA的最大序列长度限制
     vocab_size: int = 8  # ERNIE-RNA词表大小
     # Token映射
@@ -588,12 +588,12 @@ def main():
     )
     parser.add_argument(
         '--ernie-rna-path', type=str,
-        default='/data4/huangyanjie/rna_benchmark/ERNIE-RNA',
+        default='rna_benchmark/ERNIE-RNA',
         help='ERNIE-RNA源码路径'
     )
     parser.add_argument(
         '--batch-size', type=int, default=1,
-        help='批处理大小 (默认: 1, 暂未实现真正的批处理)'
+        help='批处理大小 (默认: 1)'
     )
     parser.add_argument(
         '--normalize', action='store_true',

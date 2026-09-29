@@ -1,6 +1,6 @@
 # Dense-control training and evaluation
 
-The author dense-control implementation was recovered from the separate EVA_dense working tree. It uses the EVA transformer with one eager feed-forward expert per layer, one selected expert, expert-parallel size one and zero router auxiliary loss. This is the implementation used for the dense controls, not a substitution chosen to satisfy the missing historical model_dense imports.
+The author dense-control implementation was recovered from the separate EVA_dense working tree. It uses the EVA transformer with one eager feed-forward expert per layer, one selected expert, expert-parallel size one and zero router auxiliary loss. The recovered implementation is the source for the released dense-control entry points.
 
 ## Released entry points
 

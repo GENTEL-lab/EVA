@@ -116,17 +116,15 @@ class ParallelRunner:
         self.host_tools_dir = str(tools_dir)
         self.host_log_dir = str(tools_dir / "logs")
 
-        # Container paths (assuming mount relationship)
-        # /storage9920/.../RNAVerse -> /eva (host path unchanged, container path is /eva)
-        host_base = "/storage9920/home/yanjie.huang/RNAVerse"
+        # Container paths: set EVA_HOST_REPO_ROOT to the host checkout mounted at /eva.
         container_base = "/eva"
+        host_base = os.environ.get("EVA_HOST_REPO_ROOT", "").rstrip("/")
 
-        if self.host_tools_dir.startswith(host_base):
+        if host_base and self.host_tools_dir.startswith(host_base):
             self.container_tools_dir = self.host_tools_dir.replace(
-                host_base, container_base
+                host_base, container_base, 1
             )
         else:
-            # If path doesn't match, use relative inference
             self.container_tools_dir = "/eva/tools"
 
         self.container_log_dir = self.container_tools_dir + "/logs"

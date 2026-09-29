@@ -3,6 +3,8 @@ reference/
 !examples/reproduction/benchmark_release/reference/
 !examples/reproduction/benchmark_release/reference/**
 checkpoint/*
+workspace/**
+!workspace/README.md
 examples/data/output/**
 eva_latest.tar
 eva_latest.tar.gz
@@ -20,4 +22,3 @@ venv/
 .ruff_cache/
 .ipynb_checkpoints/
 .DS_Store
-results/

@@ -22,6 +22,7 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 from training.common.base_trainer import BaseTrainer
+from training.workspace_paths import workspace_path
 
 # 配置日志
 logging.basicConfig(
@@ -41,7 +42,7 @@ class DenseTrainer(BaseTrainer):
 
     @property
     def default_log_dir(self) -> str:
-        return '/rna-multiverse/results/dense_training/logs'
+        return workspace_path('results', 'dense_training', 'logs')
 
     @property
     def default_wandb_project(self) -> str:

@@ -262,11 +262,15 @@ eva-predict \
 
 `--codon_optimization` options: `first` (first codon in table) or `most_frequent` (most common codon for the species).
 
+This is a general CLI example. The [EVA-1.4B protein benchmark](BENCHMARK_PROTOCOLS.md#eva-14b-protein-benchmark)
+uses supplied paired RNA inputs with explicit `most_frequent` mappings and
+conditioning. Use `scripts/reproduce_protein.py` for that fixed protocol.
+
 <br>
 
 ## Directed Evolution
 
-EVA supports in-silico directed evolution — an iterative optimization pipeline that improves a given RNA sequence through cycles of mutation, LLM-based fitness scoring, and structural stability evaluation. Starting from an existing RNA sequence, EVA applies point mutations at specified positions, scores each mutant by log-likelihood and Minimum Free Energy (MFE via ViennaRNA), and uses simulated annealing with dynamic beam search to balance exploration and exploitation. Over multiple rounds the temperature cools to converge on optimized sequences, and the top N candidates ranked by combined LLM + MFE score are returned.
+EVA supports in-silico directed evolution: an iterative search over RNA sequence candidates using model log-likelihood and computed Minimum Free Energy (MFE via ViennaRNA). Starting from an input sequence, the pipeline applies point mutations at specified positions and uses simulated annealing with dynamic beam search. It returns the top N candidates under the combined scoring objective. These computational scores guide candidate selection; experimental fitness improvement requires assay measurements.
 
 <table>
   <tr>

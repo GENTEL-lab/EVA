@@ -182,13 +182,25 @@ class BaseEvaluator(ABC):
 
         stage_config = self.eval_config.get(self.stage, {})
 
+        from training.workspace_paths import repository_root
+
+        def _resolve_data_path(path_value: str) -> Path:
+            path = Path(path_value).expanduser()
+            if not path.is_absolute():
+                path = (repository_root() / path).resolve()
+            return path
+
         data_file = stage_config.get('data_file')
-        if not data_file or not Path(data_file).exists():
+        data_path = _resolve_data_path(data_file) if data_file else None
+        if not data_path or not data_path.exists():
             raise FileNotFoundError(f"验证数据文件不存在: {data_file}")
 
         lineage_file = stage_config.get('lineage_file')
-        if not lineage_file or not Path(lineage_file).exists():
+        lineage_path = _resolve_data_path(lineage_file) if lineage_file else None
+        if not lineage_path or not lineage_path.exists():
             raise FileNotFoundError(f"谱系文件不存在: {lineage_file}")
+        data_file = str(data_path)
+        lineage_file = str(lineage_path)
 
         mode = stage_config.get('mode', 'generation')
         max_seq_length = stage_config.get('max_seq_length', 8192)

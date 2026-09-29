@@ -10,8 +10,8 @@ SUFFIX = ("CACUAAUAAAAAAACACACAAGCGACAGUGUGUACAAUGGACAUUGCCAGCACUCCAGGCAG"
 def main():
     cmd = [
         "docker", "run", "--rm", "--gpus", "device=1",
-        "-v", "/data/yanjie_huang/eva/EVA1:/eva",
-        "-v", "/data/yanjie_huang/rna_benchmark:/data/yanjie_huang/rna_benchmark",
+        "-v", "eva/EVA1:/eva",
+        "-v", "rna_benchmark:rna_benchmark",
         "-w", "/eva",
         "--name", "eva_steer_gen_full",
         "eva:latest",

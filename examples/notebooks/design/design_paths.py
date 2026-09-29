@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
+from typing import Optional
 
 
 def project_root() -> Path:
@@ -21,8 +23,34 @@ def figures_dir() -> Path:
     return path
 
 
-def font_path() -> Path:
-    return notebook_dir() / "fonts" / "arial.ttf"
+def font_path() -> Optional[Path]:
+    """Optional Arial path from ARIAL_FONT_PATH or a local fonts/arial.ttf (not shipped)."""
+    extra = os.environ.get("ARIAL_FONT_PATH")
+    if extra:
+        path = Path(extra).expanduser()
+        if path.is_file():
+            return path.resolve()
+    bundled = notebook_dir() / "fonts" / "arial.ttf"
+    if bundled.is_file():
+        return bundled.resolve()
+    return None
+
+
+def apply_plot_font() -> str:
+    """Register Arial when available; otherwise use matplotlib's default sans-serif."""
+    import matplotlib.pyplot as plt
+
+    path = font_path()
+    if path is not None:
+        import matplotlib.font_manager as fm
+
+        fm.fontManager.addfont(str(path))
+        family = "Arial"
+    else:
+        family = "DejaVu Sans"
+    plt.rcParams["font.family"] = "sans-serif"
+    plt.rcParams["font.sans-serif"] = [family, "DejaVu Sans", "sans-serif"]
+    return family
 
 
 def resolve_path(*parts: str | Path) -> Path:

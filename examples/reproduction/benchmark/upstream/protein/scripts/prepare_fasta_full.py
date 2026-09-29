@@ -4,8 +4,8 @@ import os
 import csv
 from pathlib import Path
 
-DMS_DIR = "/data4/huangyanjie/rna_benchmark/DMS_ProteinGym_substitutions"
-FASTA_DIR = "/data4/huangyanjie/rna_benchmark/progen3_models/results/fasta"
+DMS_DIR = "rna_benchmark/DMS_ProteinGym_substitutions"
+FASTA_DIR = "rna_benchmark/progen3_models/results/fasta"
 
 def csv_to_fasta(csv_path, fasta_path):
     """Convert DMS CSV to FASTA format."""

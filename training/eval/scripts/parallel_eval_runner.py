@@ -33,6 +33,12 @@ from scripts.path_utils import setup_project_paths
 setup_project_paths()
 
 from scripts.gpu_pool_manager import create_gpu_pool_manager, CheckpointTask
+from training.workspace_paths import repository_root
+
+_REPO_ROOT = repository_root()
+_DEFAULT_EVAL_OUTPUT = _REPO_ROOT / "training" / "eval" / "outputs"
+_DEFAULT_LINEAGE_EVAL_CONFIG = _REPO_ROOT / "training" / "eval" / "configs" / "lineage_eval_config.yaml"
+_DEFAULT_DENSE_EVAL_CONFIG = _REPO_ROOT / "training" / "eval" / "configs" / "dense_eval_config.yaml"
 try:
     from scripts.multinode_gpu_pool import create_multinode_gpu_pool
     HAS_MULTINODE = True
@@ -99,7 +105,9 @@ class ParallelEvalRunner:
         self.eval_config = self._load_eval_config()
 
         # 初始化输出目录（必须在GPU管理器之前，因为多节点模式需要使用）
-        self.output_dir = Path(self.eval_config.get('output_base_dir', '/rna-multiverse/training/eval'))
+        self.output_dir = Path(
+            self.eval_config.get('output_base_dir', str(_DEFAULT_EVAL_OUTPUT))
+        )
 
         # 创建GPU池管理器
         if self.multinode:
@@ -379,7 +387,7 @@ config_file = '{self.eval_config_file}'
 logger.info(f"使用指定的评估配置: {{config_file}}")
 '''
         else:
-            config_file_logic = '''
+            config_file_logic = f'''
 # 自动推断评估配置（根据checkpoint的训练配置）
 logger.info("自动推断评估配置...")
 from training.eval.scripts.auto_config_helper import update_lineage_eval_config
@@ -389,7 +397,7 @@ try:
 except Exception as e:
     logger.warning(f"自动推断失败: {{e}}")
     logger.info("使用默认配置文件")
-    config_file = '/rna-multiverse/training/eval/configs/lineage_eval_config.yaml'
+    config_file = '{_DEFAULT_LINEAGE_EVAL_CONFIG}'
 '''
 
         return f'''
@@ -409,7 +417,7 @@ import sys
 from pathlib import Path
 
 # 添加项目根目录到Python路径
-project_root = Path('/rna-multiverse')
+project_root = Path(r'{_REPO_ROOT}')
 sys.path.insert(0, str(project_root))
 
 import torch
@@ -468,10 +476,10 @@ config_file = '{self.eval_config_file}'
 logger.info(f"使用指定的评估配置: {{config_file}}")
 '''
         else:
-            config_file_logic = '''
+            config_file_logic = f'''
 # 使用默认的dense评估配置
-config_file = '/rna-multiverse/training/eval/configs/dense_eval_config.yaml'
-logger.info(f"使用默认评估配置: {config_file}")
+config_file = '{_DEFAULT_DENSE_EVAL_CONFIG}'
+logger.info(f"使用默认评估配置: {{config_file}}")
 '''
 
         return f'''
@@ -487,7 +495,7 @@ import sys
 from pathlib import Path
 
 # 添加项目根目录到Python路径
-project_root = Path('/rna-multiverse')
+project_root = Path(r'{_REPO_ROOT}')
 sys.path.insert(0, str(project_root))
 
 import torch
@@ -555,7 +563,7 @@ import sys
 from pathlib import Path
 
 # 添加项目根目录到Python路径
-project_root = Path('/rna-multiverse')
+project_root = Path(r'{_REPO_ROOT}')
 sys.path.insert(0, str(project_root))
 
 import torch
@@ -572,7 +580,7 @@ from training.eval.scripts.config_loader import ConfigLoader
 logger.info("加载评估配置...")
 config = ConfigLoader.get_eval_config(
     checkpoint_path='{checkpoint_path}',
-    training_config_path='/rna-multiverse/configs/stage1_classification_16gpu.yaml',
+    training_config_path=r'{_REPO_ROOT / "training/configs/stage1_classification_16gpu.yaml"}',
     override_dict={{'distributed_eval': False}}
 )
 

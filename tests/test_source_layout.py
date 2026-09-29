@@ -23,7 +23,8 @@ def test_notebook_helpers_find_source_root(relative, monkeypatch, tmp_path):
     spec.loader.exec_module(module)
     assert module.project_root() == ROOT
     if hasattr(module, 'font_path'):
-        assert module.font_path().is_file()
+        font = module.font_path()
+        assert font is None or font.is_file()
     if hasattr(module, 'tools_dir'):
         assert (module.tools_dir() / 'predict.py').is_file()
 

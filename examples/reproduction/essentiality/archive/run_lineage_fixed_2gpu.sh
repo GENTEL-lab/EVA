@@ -2,13 +2,13 @@
 set -euo pipefail
 
 RUN_NAME="${1:-lineage_fixed_20260530_2gpu}"
-BASE_OUT="/data/yanjie_huang/eva/EVA1/data/position_ablation_eukaryote/output_lineage_fixed/${RUN_NAME}"
+BASE_OUT="eva/EVA1/data/position_ablation_eukaryote/output_lineage_fixed/${RUN_NAME}"
 MOUNT_OUT="/eva/data/position_ablation_eukaryote/output_lineage_fixed/${RUN_NAME}"
 DATASET="/eva/data/position_ablation_eukaryote/delta_ll_results_all_data.json"
 SCRIPT="/eva/scripts/position_ablation_eukaryote/eva_position_ablation_eukaryote_lineage_fixed.py"
 MERGE_SCRIPT="/eva/scripts/position_ablation_eukaryote/merge_position_ablation_shards.py"
 IMAGE="eva:latest"
-HOST_EVA="/data/yanjie_huang/eva/EVA1"
+HOST_EVA="eva/EVA1"
 
 mkdir -p "${BASE_OUT}"/{logs,eva1400M_shard0of2,eva1400M_shard1of2,eva1400M_merged,eva30M_shard0of2,eva30M_shard1of2,eva30M_merged}
 

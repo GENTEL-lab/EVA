@@ -64,7 +64,7 @@ class EvoAdapter(BaseAdapter):
         print(f"Starting independent container for task: {container_name}, GPU(s): {gpu_ids}")
 
         # Create temporary output directory
-        temp_dir = '/data/yanjie_huang/biollm_benchmark/tmp'
+        temp_dir = 'biollm_benchmark/tmp'
         os.makedirs(temp_dir, exist_ok=True)
 
         # Use unique output file name to avoid conflicts
@@ -74,7 +74,7 @@ class EvoAdapter(BaseAdapter):
         model_name = self.config['model_name']
         checkpoint_name = self.config.get('checkpoint_name', model_name)
         local_checkpoint = f"/workdir/evo2_test/checkpoint/{checkpoint_name}/{checkpoint_name}.pt"
-        compute_script = '/data/yanjie_huang/rna_benchmark/evo2_test/score_fasta.py'
+        compute_script = 'rna_benchmark/evo2_test/score_fasta.py'
 
         try:
             # Start independent container with --rm (auto-remove after exit)
@@ -83,9 +83,8 @@ class EvoAdapter(BaseAdapter):
                 'docker', 'run', '--rm',
                 '--gpus', f'"device={gpu_ids}"',
                 '--name', container_name,
-                '-v', '/data/yanjie_huang/rna_benchmark:/workdir',
-                '-v', '/data/yanjie_huang:/data/yanjie_huang',
-                '-v', '/data/yanjie_huang/biollm_benchmark:/data/yanjie_huang/biollm_benchmark',
+                '-v', 'rna_benchmark:/workdir',
+                '-v', 'biollm_benchmark:biollm_benchmark',
                 '-v', '/tmp:/tmp',
                 '-d',  # Run in detached mode
                 'evo2',

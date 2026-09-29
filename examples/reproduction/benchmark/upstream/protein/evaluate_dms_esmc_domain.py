@@ -10,7 +10,7 @@ ESMC模型 Domain DMS评估脚本
 示例:
     python evaluate_dms_esmc_domain.py \
         --model esmc_300m \
-        --dms_file /data4/huangyanjie/rna_benchmark/Domainone_benchmark/top10_datasets/ckpt25500_top10/O15151_PF00641_299.csv \
+        --dms_file rna_benchmark/Domainone_benchmark/top10_datasets/ckpt25500_top10/O15151_PF00641_299.csv \
         --output results.csv \
         --device cuda:1
 """
@@ -96,8 +96,7 @@ class ESMCDomainEvaluator:
     def evaluate_dms_dataset(
         self,
         dms_file: str,
-        max_sequences: int = None,
-        use_wild_type: bool = False
+        max_sequences: int = None
     ) -> Tuple[List[float], List[float], Dict]:
         """
         评估DMS数据集
@@ -105,7 +104,6 @@ class ESMCDomainEvaluator:
         Args:
             dms_file: DMS CSV文件路径
             max_sequences: 最多处理的序列数（用于测试）
-            use_wild_type: 是否计算相对于野生型的delta分数
 
         Returns:
             (dms_scores, model_scores, metadata)
@@ -122,13 +120,6 @@ class ESMCDomainEvaluator:
 
         dms_scores = df['DMS_score'].tolist()
         sequences = df['mutated_sequence'].tolist()
-
-        # 如果需要计算delta分数，先计算野生型分数
-        wild_type_score = None
-        if use_wild_type and 'mutated_sequence' in df.columns:
-            # 假设第一个序列是参考序列，或者从文件中提取
-            # 这里简化处理，使用所有序列的平均作为基线
-            print("注意: 未实现野生型delta计算，使用绝对分数")
 
         # 计算模型分数
         print("计算模型分数...")

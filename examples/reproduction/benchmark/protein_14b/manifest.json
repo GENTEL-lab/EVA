@@ -1,0 +1,344 @@
+{
+  "source_repository": "https://github.com/GENTEL-lab/EVA",
+  "source_commit": "f3447eb4f0e0ac061c283d2ea1e00076ddef7ed7",
+  "model": "EVA-1.4B",
+  "checkpoint": "1400M_1204_mid/checkpoint-25500",
+  "weights_sha256": "323c13d571d0be87e450cb7b103bf8b28396e55e877519e2d2fb3c434875d420",
+  "model_code_path": "examples/reproduction/benchmark/upstream/eva_checkpoint_model",
+  "model_code_sha256": {
+    "model/__init__.py": "6da0a0577c76b3827fd2f707270ce99cb42169ac3c632a7e5c23572a66208a7a",
+    "model/attention.py": "efff74bc7334bdec4fe28d9668f3fe29a802a700650293db5ed349766996a9cf",
+    "model/causal_lm.py": "a27ad547b1906dfc0db4ee24fac5c73d929eb737c4a25e32d5d190ec33ef5373",
+    "model/config.py": "2e30cb53ba9bd80abe7fce0da14d47039660089abc847a1b625c18a8395cbc53",
+    "model/lineage_tokenizer.json": "9315168d44e3d6df4cdd0c48f3ab6d5111beb13ac8b163a380c59a6fac5a021d",
+    "model/lineage_tokenizer.py": "27dbadcded9b1c452120dfb6b9926c4392bbb30acc5526f8eef61e456efbe4d5",
+    "model/mb_wrapper.py": "69f4e7ef430e9f11a8646e30ac7442dcd076da0046d5c99ae425cfeeebad33da",
+    "model/modeling.py": "b82464c7f5127f01365fea25a17cdcac7ec20a0c4bc1df9eddf50903a9ace334",
+    "model/moe.py": "66b397170482d4ad8c3e204f56393dde6598e07bafa14a83bd757d6066360f80",
+    "model/tokenizer.json": "394c0583b5200e7b665899eadf5a0c470f123b34a4268640452077259e66aefc",
+    "model/tokenizer.py": "db4496ef7d6290d4fe3ea89ea722a2f3259931a515ece1c254cbd2da6ec4c386",
+    "usage/usage_helpers.py": "c1ff9316915fd402af65852f08316dba1985cb6a7b6e20cebdd8709b1bb41b26"
+  },
+  "batch_size": 128,
+  "dtype": "bfloat16",
+  "use_cache": false,
+  "scoring": "mean next-token log likelihood, including prefix and boundary tokens",
+  "input_format": "<bos>{prefix}5{rna}3<eos>",
+  "prefixes": {
+    "human_most_frequent": "|d__Eukaryota;p__Chordata;c__Mammalia;o__Primates;f__Hominidae;g__Homo;s__Homo sapiens;<rna_mRNA>|",
+    "ecoli_most_frequent": "|d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Escherichia;s__Escherichia coli;<rna_mRNA>|"
+  },
+  "codon_maps_observed_in_inputs": {
+    "human_most_frequent": {
+      "M": "AUG",
+      "E": "GAG",
+      "L": "CUG",
+      "A": "GCC",
+      "C": "UGC",
+      "R": "AGG",
+      "W": "UGG",
+      "G": "GGC",
+      "P": "CCC",
+      "S": "AGC",
+      "T": "ACC",
+      "Q": "CAG",
+      "V": "GUG",
+      "D": "GAC",
+      "K": "AAG",
+      "H": "CAC",
+      "Y": "UAC",
+      "N": "AAC",
+      "F": "UUC",
+      "I": "AUC"
+    },
+    "ecoli_most_frequent": {
+      "Q": "CAG",
+      "C": "UGC",
+      "S": "AGC",
+      "I": "AUU",
+      "N": "AAC",
+      "K": "AAA",
+      "R": "CGU",
+      "F": "UUU",
+      "T": "ACC",
+      "L": "CUG",
+      "V": "GUU",
+      "H": "CAU",
+      "M": "AUG",
+      "E": "GAA",
+      "W": "UGG",
+      "D": "GAU",
+      "A": "GCG",
+      "G": "GGC",
+      "Y": "UAU",
+      "P": "CCG"
+    }
+  },
+  "reproduced_environment": {
+    "torch": "2.5.1+cu124",
+    "transformers": "4.55.0",
+    "numpy": "2.0.2",
+    "scipy": "1.14.1",
+    "tokenizers": "0.21.4",
+    "megablocks": "0.7.0",
+    "stanford-stk": "0.7.1"
+  },
+  "datasets": [
+    {
+      "dataset": "ERBB2_HUMAN_Elazar_2016",
+      "group": "Standard",
+      "n": 326,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.5201879544133535,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/ERBB2_HUMAN_Elazar_2016.fasta": "0a402b157e8fe808c998cb06a514faeb91ddc6b97a972065db9d5c5a749acda9",
+        "examples/notebooks/prediction/data/protein/label/ERBB2_HUMAN_Elazar_2016_intensities.json": "bf3c1087375d645cd4cb04a882a9cc1950a0a6a1ebef886159d87eda02cab1f3",
+        "examples/notebooks/prediction/data/protein/rna/ERBB2_HUMAN_Elazar_2016.fasta": "f3a131f23c4e6b83cbc77b1688ac8904c6a6f51f1e8505310c196ecb8d479d15"
+      }
+    },
+    {
+      "dataset": "NPC1_HUMAN_Erwood_2022_RPE1",
+      "group": "Standard",
+      "n": 63,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.4429243471582181,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/NPC1_HUMAN_Erwood_2022_RPE1.fasta": "eeaf312a12a38e35cfddd8b605bc81fe2e4b16d5ac6560aec2a605714485be90",
+        "examples/notebooks/prediction/data/protein/label/NPC1_HUMAN_Erwood_2022_RPE1_intensities.json": "f90877aae533c6b27c58347e3ea74eb24cf64564b107e05869e41a28b3d1892b",
+        "examples/notebooks/prediction/data/protein/rna/NPC1_HUMAN_Erwood_2022_RPE1.fasta": "5f16824ac2f8e46d3976b5721ae41357eee50aae4886ed930ae060a98b7ab1f9"
+      }
+    },
+    {
+      "dataset": "LYAM1_HUMAN_Elazar_2016",
+      "group": "Standard",
+      "n": 359,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.3964270965559145,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/LYAM1_HUMAN_Elazar_2016.fasta": "2b35c3b847d9b932e858b14898489c4b7533cbdfb12306ab059c843c6f01a438",
+        "examples/notebooks/prediction/data/protein/label/LYAM1_HUMAN_Elazar_2016_intensities.json": "fa8892f6585cb9cb47e46e827fbdabd1595c7b55dd96fb5814d4ea5fb0bf3093",
+        "examples/notebooks/prediction/data/protein/rna/LYAM1_HUMAN_Elazar_2016.fasta": "a8baface4ad8e28cdacf33f2118ab070df9f24f6da30789b0b02eb80b0cb2e62"
+      }
+    },
+    {
+      "dataset": "GLPA_HUMAN_Elazar_2016",
+      "group": "Standard",
+      "n": 245,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.3694864911178386,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/GLPA_HUMAN_Elazar_2016.fasta": "fe4e3d791d9c72a1fc9bd9767c3a81950a5ae0fcca6c8cfd1cb6d9708aaee4d7",
+        "examples/notebooks/prediction/data/protein/label/GLPA_HUMAN_Elazar_2016_intensities.json": "c499b6844d6750a24ebf8b07aa8dcad03bb65bab65e46e64a1487f5fab011eac",
+        "examples/notebooks/prediction/data/protein/rna/GLPA_HUMAN_Elazar_2016.fasta": "7e185909125620b56694b601583aba9b95955a702918b2803800af0b054dd252"
+      }
+    },
+    {
+      "dataset": "PITX2_HUMAN_Tsuboyama_2023_2L7M",
+      "group": "Standard",
+      "n": 1824,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.3243071448261243,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/PITX2_HUMAN_Tsuboyama_2023_2L7M.fasta": "8ef08ae87553668cff7534b0bcbf81c79a3d449daadfae801e0f37ab0a205d63",
+        "examples/notebooks/prediction/data/protein/label/PITX2_HUMAN_Tsuboyama_2023_2L7M_intensities.json": "83063001813532655e8f82614db4b9c5d8b8f32f59329b9da2342d9f759f672c",
+        "examples/notebooks/prediction/data/protein/rna/PITX2_HUMAN_Tsuboyama_2023_2L7M.fasta": "6788e1062645a6531c2b09b3af1e982fd3ac8b17a3c97eee162c1e9c16ee2a1f"
+      }
+    },
+    {
+      "dataset": "RBP1_HUMAN_Tsuboyama_2023_2KWH",
+      "group": "Standard",
+      "n": 1332,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.2608256740612143,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/RBP1_HUMAN_Tsuboyama_2023_2KWH.fasta": "c040a0fc53dab179828cf888d9c7f51f56ebdfb812f8b0f4d76a755e27cd8655",
+        "examples/notebooks/prediction/data/protein/label/RBP1_HUMAN_Tsuboyama_2023_2KWH_intensities.json": "0371ce54ee37192d68e6e9f47e7ddebdfe57d6828d7fd6d23546d8b493f02525",
+        "examples/notebooks/prediction/data/protein/rna/RBP1_HUMAN_Tsuboyama_2023_2KWH.fasta": "abc7560d0b4c9039aa7409df91d0479592549a71f30675ea6dd6f6d3bc67efcd"
+      }
+    },
+    {
+      "dataset": "RASH_HUMAN_Bandaru_2017",
+      "group": "Standard",
+      "n": 3134,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.2320337471484888,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/RASH_HUMAN_Bandaru_2017.fasta": "98b747c9daf07a1befc163ec71e63a8aa0102abde4dc479f00895450551d3e6c",
+        "examples/notebooks/prediction/data/protein/label/RASH_HUMAN_Bandaru_2017_intensities.json": "b0c0a1b79c58904212430e74997b0d857c27a3dbdedd5d9f4da1974e791e7dff",
+        "examples/notebooks/prediction/data/protein/rna/RASH_HUMAN_Bandaru_2017.fasta": "70b7b168f4ffb2514126fc487780c82fdd91c376c0d06c447abb543dd08fbf6a"
+      }
+    },
+    {
+      "dataset": "CBPA2_HUMAN_Tsuboyama_2023_1O6X",
+      "group": "Standard",
+      "n": 2068,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.2093535992756366,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/CBPA2_HUMAN_Tsuboyama_2023_1O6X.fasta": "d93fba0f7e10e3d145a00259260c9a72c03b0a20f71b86be11222a0d79df4923",
+        "examples/notebooks/prediction/data/protein/label/CBPA2_HUMAN_Tsuboyama_2023_1O6X_intensities.json": "120c8ff2a70453bc44b1c4510eba358666a8a1abc0d960f891ba64f31fa4523a",
+        "examples/notebooks/prediction/data/protein/rna/CBPA2_HUMAN_Tsuboyama_2023_1O6X.fasta": "e34fac6cee81f737f92013ff2d5fd03b89e8d63f495ed1d79bce7293afc5dc6a"
+      }
+    },
+    {
+      "dataset": "PIN1_HUMAN_Tsuboyama_2023_1I6C",
+      "group": "Standard",
+      "n": 802,
+      "encoding": "human_most_frequent",
+      "published_spearman": -0.2051537054444592,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/PIN1_HUMAN_Tsuboyama_2023_1I6C.fasta": "8f0c15f4dfe3ba197615e9b58f5f73e15e3208feedabda6fabd4b64859b6d17c",
+        "examples/notebooks/prediction/data/protein/label/PIN1_HUMAN_Tsuboyama_2023_1I6C_intensities.json": "93a2ffe927068e9fa98b273e04ac8427bf0c6c3d91d8e5eaa0a2f7266db1c316",
+        "examples/notebooks/prediction/data/protein/rna/PIN1_HUMAN_Tsuboyama_2023_1I6C.fasta": "32d7895bcb519d0da18b0c9543e19c70d2c81e392ec074953d155a59e8c052fc"
+      }
+    },
+    {
+      "dataset": "DNJA1_HUMAN_Tsuboyama_2023_2LO1",
+      "group": "Standard",
+      "n": 2264,
+      "encoding": "human_most_frequent",
+      "published_spearman": 0.1894683974201523,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/DNJA1_HUMAN_Tsuboyama_2023_2LO1.fasta": "aa6873ed84326bf1e6409cb23bb62789ca7d05a62b9cfd43705f6766d974950b",
+        "examples/notebooks/prediction/data/protein/label/DNJA1_HUMAN_Tsuboyama_2023_2LO1_intensities.json": "288fc59e75ad95c1d29f3fad7595bd158343877e276e0e2eaf120750867e311d",
+        "examples/notebooks/prediction/data/protein/rna/DNJA1_HUMAN_Tsuboyama_2023_2LO1.fasta": "9a80f433535b455cdeb28b97f9bb95cf92885f8d37ca0a062d46ad9591115b3f"
+      }
+    },
+    {
+      "dataset": "Q9HC78_PF00096_635",
+      "group": "DomainOne",
+      "n": 86,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.6608519269776877,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q9HC78_PF00096_635.fasta": "9b15e67ba7cd80ee5ba0af9f3d6ad9a74788bfbf38b9d8dbd813597be07027dc",
+        "examples/notebooks/prediction/data/protein/label/Q9HC78_PF00096_635_intensities.json": "6dc37d181ebb64fc5b91ea7eae6aaf5844b03cc4482546a5fb2786e63af1c6b4",
+        "examples/notebooks/prediction/data/protein/rna/Q9HC78_PF00096_635.fasta": "49b76b4f90772e833d5eb76ce25933dc4a4a8e82b086ef53d52afd42d2add9b9"
+      }
+    },
+    {
+      "dataset": "Q9UJQ4_PF00096_383",
+      "group": "DomainOne",
+      "n": 76,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.6565686944634314,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q9UJQ4_PF00096_383.fasta": "91ff5055e09816666940af632b53f45fbfe37da5f3ef0406c8316b18a72cd27f",
+        "examples/notebooks/prediction/data/protein/label/Q9UJQ4_PF00096_383_intensities.json": "e8bd86b5e88bf3cddd54b01ec5bd702b8530b0a6ab82a665baad608a7fe41c07",
+        "examples/notebooks/prediction/data/protein/rna/Q9UJQ4_PF00096_383.fasta": "14d5adbd9adc4444752d190a4755af543de4fcd5a0082de5bb05e968ac3a71bc"
+      }
+    },
+    {
+      "dataset": "Q8N1W1_PF00130_651",
+      "group": "DomainOne",
+      "n": 88,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.6162868514670143,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q8N1W1_PF00130_651.fasta": "4de1867bcd72fdfe97756e63e0b61fc9f9e3ef09430b92159954793a2b63f0ca",
+        "examples/notebooks/prediction/data/protein/label/Q8N1W1_PF00130_651_intensities.json": "802032f00366adda73db0dddaf055b6af21b1cce1a97395cea2c0e5686c674ad",
+        "examples/notebooks/prediction/data/protein/rna/Q8N1W1_PF00130_651.fasta": "dd9e1f5db64c40a92525a27b434b5e55df4bfc5cc02c9cddfbbb48bcc60ddf7c"
+      }
+    },
+    {
+      "dataset": "Q9NU63_PF00096_176",
+      "group": "DomainOne",
+      "n": 92,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.5947782932355162,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q9NU63_PF00096_176.fasta": "c99ca1303e812e1b9f09fee054c1bc1d65c38b906ffe454db67710b181cc4c3d",
+        "examples/notebooks/prediction/data/protein/label/Q9NU63_PF00096_176_intensities.json": "8609588c15e6d96c9aa5f72e03c689b33854ce9b099578efe23b86e2c271d673",
+        "examples/notebooks/prediction/data/protein/rna/Q9NU63_PF00096_176.fasta": "2d66da249379834ae3375a68e36f091af024b06c5a3b7ec25ef3f7252da4616c"
+      }
+    },
+    {
+      "dataset": "Q7Z5Q1_PF16366_513",
+      "group": "DomainOne",
+      "n": 99,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.5937414965986395,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q7Z5Q1_PF16366_513.fasta": "8477bba917dae1e9b666ffb7097c4564c8d564cb23572ef1ccb7e1f4ea98c510",
+        "examples/notebooks/prediction/data/protein/label/Q7Z5Q1_PF16366_513_intensities.json": "02fdbb27547d28b01e8c933c66d7aa5e91a38ce452bee295c66196851a37e32b",
+        "examples/notebooks/prediction/data/protein/rna/Q7Z5Q1_PF16366_513.fasta": "64dd6f5c90b5ba0cf65a72f3a206b70dbda915617621935bb8d56da37974509a"
+      }
+    },
+    {
+      "dataset": "Q9ULZ3_PF00619_114",
+      "group": "DomainOne",
+      "n": 428,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.5821013130465874,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q9ULZ3_PF00619_114.fasta": "1d6529338924e8c13b886b93b1cdf7081930a15b152d3dd96cf54cd2eee08b7c",
+        "examples/notebooks/prediction/data/protein/label/Q9ULZ3_PF00619_114_intensities.json": "5ef22217e36daefd4cf22f7d967b5aeb4bd5d633c883e41126f45aa066734238",
+        "examples/notebooks/prediction/data/protein/rna/Q9ULZ3_PF00619_114.fasta": "1859162b7244ffd392f8af9bd133a78abb8dfc2c163ff8c27da8d3bbc9de42bd"
+      }
+    },
+    {
+      "dataset": "Q13263_PF00628_620",
+      "group": "DomainOne",
+      "n": 136,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.5804255522160202,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q13263_PF00628_620.fasta": "cb1fc9f448d3625a27c683c64e5c254e01ebcdb4dc823c6046faa226a337e051",
+        "examples/notebooks/prediction/data/protein/label/Q13263_PF00628_620_intensities.json": "0cda7a6feb146fe9fc0defc1a95af6876fecc3ae13f8aa8026b9880e64cd2822",
+        "examples/notebooks/prediction/data/protein/rna/Q13263_PF00628_620.fasta": "0426cc47828fb1c83731af94d9e15d441659a03cc24bf2fa362b2d4060b828fd"
+      }
+    },
+    {
+      "dataset": "Q9UL15_PF02179_280",
+      "group": "DomainOne",
+      "n": 88,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.5751055576891609,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q9UL15_PF02179_280.fasta": "ca82fdc0e33e4082ea0b24dea9559cc22702ae631c68478e9fa3d3446cf0d881",
+        "examples/notebooks/prediction/data/protein/label/Q9UL15_PF02179_280_intensities.json": "c768f1a74fc6cd76481a8a5c5eb3af4e8f11229e0abdccd601bc70d1616eeac7",
+        "examples/notebooks/prediction/data/protein/rna/Q9UL15_PF02179_280.fasta": "84a4c3ca8093cfe8a5b492584f330ba366e20acad17462d0a2bf283feb60e4ef"
+      }
+    },
+    {
+      "dataset": "O15151_PF00641_299",
+      "group": "DomainOne",
+      "n": 101,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.5747932440302854,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/O15151_PF00641_299.fasta": "d0ef81dc53508a2e9d534342db4208453ebd45b2429fdc32e37df403de6936f9",
+        "examples/notebooks/prediction/data/protein/label/O15151_PF00641_299_intensities.json": "7b21b3744b8c0797cef54f25ad1b98801598c8d1faf6f66d68a0228297eab9eb",
+        "examples/notebooks/prediction/data/protein/rna/O15151_PF00641_299.fasta": "266f9e9d1d618e6676d8ed75756f6b647e8986d467fba82278f1f7afe60b34bc"
+      }
+    },
+    {
+      "dataset": "Q9UJQ4_PF00096_627",
+      "group": "DomainOne",
+      "n": 90,
+      "encoding": "ecoli_most_frequent",
+      "published_spearman": 0.5734617442482611,
+      "evaluation_files": {
+        "examples/notebooks/prediction/data/protein/fasta/Q9UJQ4_PF00096_627.fasta": "255a4eda48bd9ad2d1666a6735c289ddd2b5631fbfd8b1ab26a64ab8fc15dc7f",
+        "examples/notebooks/prediction/data/protein/label/Q9UJQ4_PF00096_627_intensities.json": "73bedcefec1541c8d77bae1383b7da083dc87cca462b1eac1456bf2ba1437e2a",
+        "examples/notebooks/prediction/data/protein/rna/Q9UJQ4_PF00096_627.fasta": "a653d17a31c24a868c2810d4044942542aa8ff951805fe851a1ad5c0d7795a9b"
+      }
+    }
+  ],
+  "checkpoint_files_sha256": {
+    "config.json": "a8571fcd6b88c3d4667d764d657e590cc589fc1316821bdb850d901380b15c47",
+    "tokenizer.json": "9315168d44e3d6df4cdd0c48f3ab6d5111beb13ac8b163a380c59a6fac5a021d"
+  },
+  "scoring_worker": {
+    "path": "examples/reproduction/benchmark/upstream/protein/scripts/compute_dms_ll_in_docker.py",
+    "sha256": "f391eb6e410c6c0b49756bd20518338be5697f7dd87500c6b007196da1411668",
+    "function": "compute_batch_likelihood",
+    "adaptation": "Gather token log probabilities once; retain historical Python summation and input formatting.",
+    "adapted_function_sha256": "21664dbba5643c34730dc392e04c29075b15f7a807ff676c5bddcc0dd05b2b0b"
+  },
+  "public_checkpoint": {
+    "repo": "GENTEL-Lab/EVA",
+    "revision": "514db6705637c1ec963b728768fc9b34728699ee",
+    "subdirectory": "EVA_1.4B_CLM"
+  }
+}

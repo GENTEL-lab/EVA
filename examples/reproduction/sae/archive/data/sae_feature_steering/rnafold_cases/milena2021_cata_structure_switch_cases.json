@@ -1,6 +1,6 @@
 [
   {
-    "record_id": "A34G_fitness_0.01769",
+    "record_id": "A34G",
     "sequence_length": 54,
     "mutation_pos0": 6,
     "mutation_pos1": 7,
@@ -128,7 +128,7 @@
     "mutant_structure": "....((((((((((((((((((......))).)))))))...))))...))))."
   },
   {
-    "record_id": "G20U_fitness_0.04210",
+    "record_id": "G20U",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -256,7 +256,7 @@
     "mutant_structure": "..(((..(((((((((((((((....)).))))..))))...)))))..))).."
   },
   {
-    "record_id": "A34G_fitness_0.01769",
+    "record_id": "A34G",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -384,7 +384,7 @@
     "mutant_structure": "..(((..(((((((((((((((......))).)))))))...)))))..))).."
   },
   {
-    "record_id": "C18U_fitness_0.04324",
+    "record_id": "C18U",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -512,7 +512,7 @@
     "mutant_structure": "..(((..(((((((((((((((......))).)))))))...)))))..))).."
   },
   {
-    "record_id": "G19C_fitness_0.04148",
+    "record_id": "G19C",
     "sequence_length": 54,
     "mutation_pos0": 6,
     "mutation_pos1": 7,
@@ -640,7 +640,7 @@
     "mutant_structure": "....(((((((((((((.((((......))))..)))))...))))...))))."
   },
   {
-    "record_id": "A4G_fitness_0.00578",
+    "record_id": "A4G",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -768,7 +768,7 @@
     "mutant_structure": "..((((.((((((((((..(((......)))...)))))...))))).)))).."
   },
   {
-    "record_id": "G19C_fitness_0.04148",
+    "record_id": "G19C",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -896,7 +896,7 @@
     "mutant_structure": "..(((..((((((((((.((((......))))..)))))...)))))..))).."
   },
   {
-    "record_id": "G20U_fitness_0.04210",
+    "record_id": "G20U",
     "sequence_length": 54,
     "mutation_pos0": 2,
     "mutation_pos1": 3,
@@ -1024,7 +1024,7 @@
     "mutant_structure": "(((.((((....((((((((((....)).))))..))))....))))..))).."
   },
   {
-    "record_id": "C18A_fitness_0.04075",
+    "record_id": "C18A",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -1152,7 +1152,7 @@
     "mutant_structure": "..(((..(((((((((((.(((......))).).)))))...)))))..))).."
   },
   {
-    "record_id": "C18U_fitness_0.04324",
+    "record_id": "C18U",
     "sequence_length": 54,
     "mutation_pos0": 2,
     "mutation_pos1": 3,
@@ -1280,7 +1280,7 @@
     "mutant_structure": "(((.((((....((((((((((......))).)))))))....))))..))).."
   },
   {
-    "record_id": "C7U_fitness_0.00756",
+    "record_id": "C7U",
     "sequence_length": 54,
     "mutation_pos0": 50,
     "mutation_pos1": 51,
@@ -1408,7 +1408,7 @@
     "mutant_structure": "..(((.(((((((((((..(((......)))...)))))...)))))).))).."
   },
   {
-    "record_id": "A30U_fitness_0.00135",
+    "record_id": "A30U",
     "sequence_length": 54,
     "mutation_pos0": 4,
     "mutation_pos1": 5,
@@ -1536,7 +1536,7 @@
     "mutant_structure": "..((((((((.(((((.((.....)).))))).))))))))............."
   },
   {
-    "record_id": "A9U_fitness_0.00140",
+    "record_id": "A9U",
     "sequence_length": 54,
     "mutation_pos0": 11,
     "mutation_pos1": 12,
@@ -1664,7 +1664,7 @@
     "mutant_structure": "....((((((.((((((..(((......)))...)))))).))))))......."
   },
   {
-    "record_id": "A9U_fitness_0.00140",
+    "record_id": "A9U",
     "sequence_length": 54,
     "mutation_pos0": 11,
     "mutation_pos1": 12,
@@ -1792,7 +1792,7 @@
     "mutant_structure": "....((((((.((((((..(((......)))...)))))).))))))......."
   },
   {
-    "record_id": "A9C_fitness_0.00178",
+    "record_id": "A9C",
     "sequence_length": 54,
     "mutation_pos0": 11,
     "mutation_pos1": 12,
@@ -1920,7 +1920,7 @@
     "mutant_structure": "....((((((.((((((..(((......)))...)))))).))))))......."
   },
   {
-    "record_id": "A9C_fitness_0.00178",
+    "record_id": "A9C",
     "sequence_length": 54,
     "mutation_pos0": 11,
     "mutation_pos1": 12,
@@ -2048,7 +2048,7 @@
     "mutant_structure": "....((((((.((((((..(((......)))...)))))).))))))......."
   },
   {
-    "record_id": "C7U_fitness_0.00756",
+    "record_id": "C7U",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -2176,7 +2176,7 @@
     "mutant_structure": "....(((((((((((((..(((......)))...)))))...))))))))...."
   },
   {
-    "record_id": "A30C_fitness_0.00183",
+    "record_id": "A30C",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -2304,7 +2304,7 @@
     "mutant_structure": "...((((((...((((((((((....)).))))..)))).))))))........"
   },
   {
-    "record_id": "U16A_fitness_0.03706",
+    "record_id": "U16A",
     "sequence_length": 54,
     "mutation_pos0": 6,
     "mutation_pos1": 7,
@@ -2432,7 +2432,7 @@
     "mutant_structure": "(((......)))..((((..(((.(.(((((.....)))))..).))).))))."
   },
   {
-    "record_id": "U16A_fitness_0.03706",
+    "record_id": "U16A",
     "sequence_length": 54,
     "mutation_pos0": 6,
     "mutation_pos1": 7,
@@ -2560,7 +2560,7 @@
     "mutant_structure": "(((......)))..((((..(((.(.(((((.....)))))..).))).))))."
   },
   {
-    "record_id": "U16A_fitness_0.03706",
+    "record_id": "U16A",
     "sequence_length": 54,
     "mutation_pos0": 7,
     "mutation_pos1": 8,
@@ -2688,7 +2688,7 @@
     "mutant_structure": "(((......)))..((((..(((.(.(((((.....)))))..).))).))))."
   },
   {
-    "record_id": "C18G_fitness_0.04151",
+    "record_id": "C18G",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -2816,7 +2816,7 @@
     "mutant_structure": "..(((..((((((((((..(((......)))...)))))...)))))..))).."
   },
   {
-    "record_id": "G20U_fitness_0.04210",
+    "record_id": "G20U",
     "sequence_length": 54,
     "mutation_pos0": 1,
     "mutation_pos1": 2,
@@ -2944,7 +2944,7 @@
     "mutant_structure": "((..((((....((((((((((....)).))))..))))....))))..))..."
   },
   {
-    "record_id": "A34G_fitness_0.01769",
+    "record_id": "A34G",
     "sequence_length": 54,
     "mutation_pos0": 1,
     "mutation_pos1": 2,
@@ -3072,7 +3072,7 @@
     "mutant_structure": "((..((((....((((((((((......))).)))))))....))))..))..."
   },
   {
-    "record_id": "G20A_fitness_0.03777",
+    "record_id": "G20A",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -3200,7 +3200,7 @@
     "mutant_structure": "..(((..((((((((((..(((......)))...)))))...)))))..))).."
   },
   {
-    "record_id": "C18U_fitness_0.04324",
+    "record_id": "C18U",
     "sequence_length": 54,
     "mutation_pos0": 1,
     "mutation_pos1": 2,
@@ -3328,7 +3328,7 @@
     "mutant_structure": "((..((((....((((((((((......))).)))))))....))))..))..."
   },
   {
-    "record_id": "G44C_fitness_0.00355",
+    "record_id": "G44C",
     "sequence_length": 54,
     "mutation_pos0": 10,
     "mutation_pos1": 11,
@@ -3456,7 +3456,7 @@
     "mutant_structure": ".....((((((((.((.((.....)).)).))))))))..((((.....))))."
   },
   {
-    "record_id": "G44C_fitness_0.00355",
+    "record_id": "G44C",
     "sequence_length": 54,
     "mutation_pos0": 10,
     "mutation_pos1": 11,
@@ -3584,7 +3584,7 @@
     "mutant_structure": ".....((((((((.((.((.....)).)).))))))))..((((.....))))."
   },
   {
-    "record_id": "U16G_fitness_0.00727",
+    "record_id": "U16G",
     "sequence_length": 54,
     "mutation_pos0": 12,
     "mutation_pos1": 13,
@@ -3712,7 +3712,7 @@
     "mutant_structure": "(((......)))..((((..(((.(.(((((.....)))))..).))).))))."
   },
   {
-    "record_id": "C7U_fitness_0.00756",
+    "record_id": "C7U",
     "sequence_length": 54,
     "mutation_pos0": 48,
     "mutation_pos1": 49,
@@ -3840,7 +3840,7 @@
     "mutant_structure": "....(((((((((((((..(((......)))...)))))...))))))))...."
   },
   {
-    "record_id": "A34G_fitness_0.01769",
+    "record_id": "A34G",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -3968,7 +3968,7 @@
     "mutant_structure": "...((((((...((((((((((......))).))))))).))))))........"
   },
   {
-    "record_id": "U16G_fitness_0.00727",
+    "record_id": "U16G",
     "sequence_length": 54,
     "mutation_pos0": 12,
     "mutation_pos1": 13,
@@ -4096,7 +4096,7 @@
     "mutant_structure": "(((......)))..((((..(((.(.(((((.....)))))..).))).))))."
   },
   {
-    "record_id": "C18U_fitness_0.04324",
+    "record_id": "C18U",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -4224,7 +4224,7 @@
     "mutant_structure": "...((((((...((((((((((......))).))))))).))))))........"
   },
   {
-    "record_id": "A4C_fitness_0.00138",
+    "record_id": "A4C",
     "sequence_length": 54,
     "mutation_pos0": 2,
     "mutation_pos1": 3,
@@ -4352,7 +4352,7 @@
     "mutant_structure": "((((((((..(((((....)))))..(((((.....)))))..)))).)))).."
   },
   {
-    "record_id": "U38A_fitness_0.00145",
+    "record_id": "U38A",
     "sequence_length": 54,
     "mutation_pos0": 6,
     "mutation_pos1": 7,
@@ -4480,7 +4480,7 @@
     "mutant_structure": "....((((.((...(((.((((.(((......))).)))))))...)).))))."
   },
   {
-    "record_id": "G24U_fitness_0.00976",
+    "record_id": "G24U",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -4608,7 +4608,7 @@
     "mutant_structure": "..(((..((((((((((..(((......)))...)))))...)))))..))).."
   },
   {
-    "record_id": "C5G_fitness_0.00138",
+    "record_id": "C5G",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -4736,7 +4736,7 @@
     "mutant_structure": "...((((((((((((((..(((......)))...)))))...)))).))))).."
   },
   {
-    "record_id": "U33G_fitness_0.01215",
+    "record_id": "U33G",
     "sequence_length": 54,
     "mutation_pos0": 3,
     "mutation_pos1": 4,
@@ -4864,7 +4864,7 @@
     "mutant_structure": "..(((..(((((((((((.(((......))).).)))))...)))))..))).."
   },
   {
-    "record_id": "G27C_fitness_0.00134",
+    "record_id": "G27C",
     "sequence_length": 54,
     "mutation_pos0": 4,
     "mutation_pos1": 5,
@@ -4992,7 +4992,7 @@
     "mutant_structure": "..((((((((.((.(((((.....))))).)).))))))))............."
   },
   {
-    "record_id": "G13C_fitness_0.00846",
+    "record_id": "G13C",
     "sequence_length": 54,
     "mutation_pos0": 9,
     "mutation_pos1": 10,
@@ -5120,7 +5120,7 @@
     "mutant_structure": "......((((((((((..........(((((.....)))))..)))).))))))"
   },
   {
-    "record_id": "G43U_fitness_0.00148",
+    "record_id": "G43U",
     "sequence_length": 54,
     "mutation_pos0": 10,
     "mutation_pos1": 11,
@@ -5248,7 +5248,7 @@
     "mutant_structure": "....(((((((.(((((..(((......)))...))))).)))))))......."
   },
   {
-    "record_id": "G20A_fitness_0.03777",
+    "record_id": "G20A",
     "sequence_length": 54,
     "mutation_pos0": 2,
     "mutation_pos1": 3,
@@ -5376,7 +5376,7 @@
     "mutant_structure": "(((.((((....(((((..(((......)))...)))))....))))..))).."
   },
   {
-    "record_id": "G19C_fitness_0.04148",
+    "record_id": "G19C",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -5504,7 +5504,7 @@
     "mutant_structure": "...((((((...(((((.((((......))))..))))).))))))........"
   },
   {
-    "record_id": "G44U_fitness_0.00156",
+    "record_id": "G44U",
     "sequence_length": 54,
     "mutation_pos0": 11,
     "mutation_pos1": 12,
@@ -5632,7 +5632,7 @@
     "mutant_structure": "...((((((..((((((..(((......)))...))))))))))))........"
   },
   {
-    "record_id": "G44U_fitness_0.00156",
+    "record_id": "G44U",
     "sequence_length": 54,
     "mutation_pos0": 11,
     "mutation_pos1": 12,
@@ -5760,7 +5760,7 @@
     "mutant_structure": "...((((((..((((((..(((......)))...))))))))))))........"
   },
   {
-    "record_id": "G19C_fitness_0.04148",
+    "record_id": "G19C",
     "sequence_length": 54,
     "mutation_pos0": 10,
     "mutation_pos1": 11,
@@ -5888,7 +5888,7 @@
     "mutant_structure": "....((((.((.(((((.((((......))))..))))).)).))))......."
   },
   {
-    "record_id": "C18A_fitness_0.04075",
+    "record_id": "C18A",
     "sequence_length": 54,
     "mutation_pos0": 5,
     "mutation_pos1": 6,
@@ -6016,7 +6016,7 @@
     "mutant_structure": "...((((((...((((((.(((......))).).))))).))))))........"
   },
   {
-    "record_id": "A30C_fitness_0.00183",
+    "record_id": "A30C",
     "sequence_length": 54,
     "mutation_pos0": 11,
     "mutation_pos1": 12,
@@ -6144,7 +6144,7 @@
     "mutant_structure": "....((((...(((((((((((....)).))))..)))))...))))......."
   },
   {
-    "record_id": "A4G_fitness_0.00578",
+    "record_id": "A4G",
     "sequence_length": 54,
     "mutation_pos0": 13,
     "mutation_pos1": 14,
@@ -6272,7 +6272,7 @@
     "mutant_structure": ".(((.(((((.(((((.((.....)).))))).))))))))............."
   },
   {
-    "record_id": "G45C_fitness_0.00090",
+    "record_id": "G45C",
     "sequence_length": 54,
     "mutation_pos0": 12,
     "mutation_pos1": 13,

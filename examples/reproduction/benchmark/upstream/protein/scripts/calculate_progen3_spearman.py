@@ -96,7 +96,7 @@ def main():
     parser.add_argument('--scores_dir', type=str, default=None,
                         help='ProGen3分数目录 (默认根据model自动设置)')
     parser.add_argument('--dms_dir', type=str,
-                        default='/data4/huangyanjie/rna_benchmark/DMS_ProteinGym_substitutions',
+                        default='rna_benchmark/DMS_ProteinGym_substitutions',
                         help='DMS数据目录')
     parser.add_argument('--output', type=str, default=None,
                         help='输出文件路径 (默认自动生成)')
@@ -104,10 +104,10 @@ def main():
 
     # 设置默认路径
     if args.scores_dir is None:
-        args.scores_dir = f'/data4/huangyanjie/rna_benchmark/progen3_models/results/scores/{args.model}'
+        args.scores_dir = f'rna_benchmark/progen3_models/results/scores/{args.model}'
 
     if args.output is None:
-        args.output = f'/data4/huangyanjie/rna_benchmark/progen3_models/results/{args.model}_spearman_results.csv'
+        args.output = f'rna_benchmark/progen3_models/results/{args.model}_spearman_results.csv'
 
     print("=" * 80)
     print(f"ProGen3 Spearman相关系数计算")

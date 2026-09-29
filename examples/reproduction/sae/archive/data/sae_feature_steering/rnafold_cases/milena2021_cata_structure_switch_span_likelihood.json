@@ -2,7 +2,7 @@
   "rows": [
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -39,7 +39,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -76,7 +76,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -113,7 +113,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -150,7 +150,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -187,7 +187,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -224,7 +224,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -261,7 +261,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -298,7 +298,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -335,7 +335,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -372,7 +372,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -409,7 +409,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -446,7 +446,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -483,7 +483,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -520,7 +520,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -557,7 +557,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -594,7 +594,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -631,7 +631,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -668,7 +668,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -705,7 +705,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -742,7 +742,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -779,7 +779,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -816,7 +816,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -853,7 +853,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -890,7 +890,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -927,7 +927,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -964,7 +964,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6778,
@@ -1001,7 +1001,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1038,7 +1038,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1075,7 +1075,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1112,7 +1112,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1149,7 +1149,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1186,7 +1186,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1223,7 +1223,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1260,7 +1260,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1297,7 +1297,7 @@
     },
     {
       "case_index": 0,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5270,
@@ -1334,7 +1334,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1371,7 +1371,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1408,7 +1408,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1445,7 +1445,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1482,7 +1482,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1519,7 +1519,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1556,7 +1556,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1593,7 +1593,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1630,7 +1630,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -1667,7 +1667,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1704,7 +1704,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1741,7 +1741,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1778,7 +1778,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1815,7 +1815,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1852,7 +1852,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1889,7 +1889,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1926,7 +1926,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -1963,7 +1963,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -2000,7 +2000,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2037,7 +2037,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2074,7 +2074,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2111,7 +2111,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2148,7 +2148,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2185,7 +2185,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2222,7 +2222,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2259,7 +2259,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2296,7 +2296,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 1861,
@@ -2333,7 +2333,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2370,7 +2370,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2407,7 +2407,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2444,7 +2444,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2481,7 +2481,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2518,7 +2518,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2555,7 +2555,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2592,7 +2592,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2629,7 +2629,7 @@
     },
     {
       "case_index": 1,
-      "record_id": "G20U_fitness_0.04210",
+      "record_id": "G20U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 460,
@@ -2666,7 +2666,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2703,7 +2703,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2740,7 +2740,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2777,7 +2777,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2814,7 +2814,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2851,7 +2851,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2888,7 +2888,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2925,7 +2925,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2962,7 +2962,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3784,
@@ -2999,7 +2999,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3036,7 +3036,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3073,7 +3073,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3110,7 +3110,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3147,7 +3147,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3184,7 +3184,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3221,7 +3221,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3258,7 +3258,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3295,7 +3295,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -3332,7 +3332,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3369,7 +3369,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3406,7 +3406,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3443,7 +3443,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3480,7 +3480,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3517,7 +3517,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3554,7 +3554,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3591,7 +3591,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3628,7 +3628,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3457,
@@ -3665,7 +3665,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3702,7 +3702,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3739,7 +3739,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3776,7 +3776,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3813,7 +3813,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3850,7 +3850,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3887,7 +3887,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3924,7 +3924,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3961,7 +3961,7 @@
     },
     {
       "case_index": 2,
-      "record_id": "A34G_fitness_0.01769",
+      "record_id": "A34G",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 8091,
@@ -3998,7 +3998,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4035,7 +4035,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4072,7 +4072,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4109,7 +4109,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4146,7 +4146,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4183,7 +4183,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4220,7 +4220,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4257,7 +4257,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4294,7 +4294,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2787,
@@ -4331,7 +4331,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4368,7 +4368,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4405,7 +4405,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4442,7 +4442,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4479,7 +4479,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4516,7 +4516,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4553,7 +4553,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4590,7 +4590,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4627,7 +4627,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 3165,
@@ -4664,7 +4664,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4701,7 +4701,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4738,7 +4738,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4775,7 +4775,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4812,7 +4812,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4849,7 +4849,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4886,7 +4886,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4923,7 +4923,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4960,7 +4960,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 2658,
@@ -4997,7 +4997,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5034,7 +5034,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5071,7 +5071,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5108,7 +5108,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5145,7 +5145,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5182,7 +5182,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5219,7 +5219,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5256,7 +5256,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5293,7 +5293,7 @@
     },
     {
       "case_index": 3,
-      "record_id": "C18U_fitness_0.04324",
+      "record_id": "C18U",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 6410,
@@ -5330,7 +5330,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5367,7 +5367,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5404,7 +5404,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5441,7 +5441,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5478,7 +5478,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5515,7 +5515,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5552,7 +5552,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5589,7 +5589,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5626,7 +5626,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 893,
@@ -5663,7 +5663,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5700,7 +5700,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5737,7 +5737,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5774,7 +5774,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5811,7 +5811,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5848,7 +5848,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5885,7 +5885,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5922,7 +5922,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5959,7 +5959,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 5103,
@@ -5996,7 +5996,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6033,7 +6033,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6070,7 +6070,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6107,7 +6107,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6144,7 +6144,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6181,7 +6181,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6218,7 +6218,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6255,7 +6255,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6292,7 +6292,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 7609,
@@ -6329,7 +6329,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6366,7 +6366,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6403,7 +6403,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6440,7 +6440,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6477,7 +6477,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6514,7 +6514,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6551,7 +6551,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6588,7 +6588,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6625,7 +6625,7 @@
     },
     {
       "case_index": 4,
-      "record_id": "G19C_fitness_0.04148",
+      "record_id": "G19C",
       "direction": "mutant_state",
       "target_state": "mutant",
       "feature_id": 4865,
@@ -6664,10 +6664,10 @@
   "args": {
     "feature_scan_json": "data/sae_feature_steering/rnafold_cases/milena2021_cata_structure_switch_feature_scan_top3.json",
     "out_prefix": "data/sae_feature_steering/rnafold_cases/milena2021_cata_structure_switch_span_likelihood",
-    "checkpoint": "/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_13500",
-    "sae": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
+    "checkpoint": "eva/EVA_checkpoint/1400M_1129/checkpoint_13500",
+    "sae": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
     "sae_mode": "auto",
-    "eva_root": "/data/yanjie_huang/enzyme1_server/eva/EVA1",
+    "eva_root": "eva/EVA1",
     "model_code_path": null,
     "extra_site_packages": "",
     "device": "cuda:0",

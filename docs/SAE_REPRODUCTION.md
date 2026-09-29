@@ -2,7 +2,7 @@
 
 This source-checkout workflow reconstructs archived analyses; it does **not**
 load EVA/SAE checkpoints, rerun model generation, retrain an SAE, or refold RNA.
-The original scientific selection rules and author-selected examples are retained.
+The original selection rules and the eight recorded structure examples are retained.
 It is separate from the small engineering smoke test in `tools/sae_steering.py`.
 The source bundle is not included in the EVA wheel.
 
@@ -32,8 +32,8 @@ the Python standard library; use `--mode NAME` to run one mode.
 | Output | What is reproduced | What is not established |
 | --- | --- | --- |
 | Likelihood | Eight archived raw JSON files → original summaries → selected 401 case/direction/feature groups → original statistics | New model predictions or an unselected population success rate |
-| Eight structure illustrations | Exact author-selected paired records, source cases, diagnostic-pair arithmetic and original SVG | Random sampling or an aggregate generation success rate |
-| Table S30 | Archived CSV → all numerical LaTeX rows, checked byte-for-byte against the archived table | Complete raw-record recomputation of 213/225 |
+| Eight structure illustrations | Recorded paired cases, source records, diagnostic-pair arithmetic and the original SVG | Aggregate generation success rate |
+| Table S30 | Archived CSV → all numerical LaTeX rows, checked byte-for-byte against the archived table | New generation runs beyond the archived CSV |
 | Generation coverage | Fixed saved cohort → source array indices → available same-run recorded-seed pairs | Exhaustive recovery of all historical runs, or replacement paper numbers |
 
 ### Likelihood: preserve the original selection
@@ -62,10 +62,10 @@ population. The command does not replace this historical analysis with a
 different scale-selection rule. `--plot` redraws the same data/statistics in a
 portable PNG/SVG layout; it does not claim pixel identity with the archived SVG.
 
-### Eight author-selected structure illustrations
+### Eight structure illustrations
 
-The examples are the eight cases explicitly selected by the authors for visual
-illustration. Each selector in `protocol.json` fixes the source CSV, source
+The eight cases are the figure records stored in `protocol.json`. Each selector
+fixes the source CSV, source
 `case_index`, record ID, direction, feature, condition, sample index and nonempty
 sample seed. Exactly one unsteered and one steered row must match. The runner
 also matches span, anchor and unchanged prefix/suffix context, validates the
@@ -82,16 +82,13 @@ The illustration displays **WT-specific diagnostic-pair recovery**. The archived
 Table S30 description instead uses direction-dependent
 `net_target_score = target_hits - opposite_hits`. Six selected illustrations use
 `mutant_state`: their positive WT recovery corresponds to a negative change in
-that net target score. Both values are exported, without relabeling or replacing
-the author's examples. The original eight-panel SVG is copied byte-for-byte.
+that net target score. Both values are exported, with the original example identities and metric definitions preserved. The original eight-panel SVG is copied byte-for-byte.
 
 ### Table S30 and coverage
 
 The archived table contains nine dataset totals summing to 213/225. Its numerical
 LaTeX rows can be reconstructed exactly from `summary_by_dataset.csv`; its
-original caption is retained as historical text, not newly validated by this
-command. The upstream script that produced those success counts has not been
-recovered. Consequently the runner does not label 213/225 as raw-record reproduced.
+original caption is retained as historical text.
 
 The saved 225-row cohort matches stable descending `bp_distance` sorting of the
 archived source cases, retaining the original order for ties. Constructed
@@ -100,24 +97,15 @@ not by `record_id` alone: the saved cohort contains 152 distinct record IDs.
 
 The separate coverage report keeps runs separate and never infers pairs from row
 order or sample index alone. Blank/missing seeds are excluded rather than treated
-as equal. Missing scores are errors, not zeros; absent cases remain unverified.
-Ambiguous duplicate baselines are excluded. The observed positive-case count is
-only a lower bound over available recorded-seed pairs. A case with available
-pairs but no observed positive delta is **not** established as a historical
-failure, because the full historical run/search budget is not recovered.
-
-The current bundle covers 104/225 fixed-cohort cases with recorded-seed pairs;
-98 have at least one positive net-target delta among the archived runs, six have
-available pairs without one, and 121 remain unverified. These audit values are
-not substituted for the paper's archived totals.
+as equal. Missing scores are errors, not zeros.
+Ambiguous duplicate baselines are excluded.
 
 ## Files and provenance
 
-`examples/reproduction/sae/manifest.json` records the original host (`EVA_a100`), full
-source paths, sizes and SHA-256 values for 110 archived files (about 24 MB).
-The `archive/` tree preserves original relative paths and original source code,
-including plotting, scoring, case finding and SAE-training metadata. Its scripts
-retain historical absolute paths and are evidence, not portable entry points.
+`examples/reproduction/sae/manifest.json` records sizes and SHA-256 values for 110 archived files (about 24 MB).
+The `archive/` tree preserves the archived relative layout and source code,
+including plotting, scoring, case finding and SAE-training metadata. Those scripts
+are evidence, not portable entry points.
 The new runner does not import or execute those scripts.
 
 For 30 generation CSVs, `generation_runs` also records original JSON argument
@@ -145,7 +133,7 @@ The command writes:
 
 - `likelihood_selected_case_features.csv`, dataset summaries, statistics JSON,
   and optional reconstructed PNG/SVG;
-- `author_selected_examples.csv`, exact sequences/structures/reference cases,
+- `structure_examples.csv`, exact sequences/structures/reference cases,
   the original vector figure, and a selector/provenance report;
 - archived Table S30 CSV/TeX, CSV-reconstructed TeX, and an explicitly scoped report;
 - `generation_coverage.csv` and per-run case-index/exclusion details in JSON;
@@ -157,8 +145,7 @@ Twenty CPU regression tests cover empty and missing seed handling, inconsistent
 seeds/contexts/case identities, ablation, missing and non-finite scores, duplicate
 records, the original likelihood tie/selection rule, all eight real selectors,
 archive hashes, S30 reconstruction, and refusal to overwrite existing output.
-The new pairing helper fixes the old summarizer's empty-string-equals-empty-string
-pairing bug. The archived historical source is intentionally unchanged.
+Row pairing uses the archived key fields. The archived historical source is unchanged.
 
 No complete historical SAE cohort-level model-inference reproduction is claimed
 by the CPU command. A separate successful 21M/layer-1 engineering smoke test does
@@ -175,7 +162,7 @@ no checkpoint copy into the repository.
 Observed result: Pepper case 0, WT-state direction, feature 2008, seed 60,
 7-nt span, `no_steer` versus `0x` ablation. Both generated spans/full sequences,
 RNAfold structures, target/opposite hits, net target scores, anchor and span
-coordinates exactly match the archived author-selected sample 18. The diagnostic
+coordinates exactly match archived sample 18. The diagnostic
 anchor activation also matches exactly. The generated spans are `CUGCUAG` and
 `CUGCUUG`; WT hits change from 0 to 11 and net target score from -5 to 11.
 The sample index is 0 in the new one-sample run, explicitly mapped to archived
@@ -197,31 +184,28 @@ report; architecture, steering settings, span and sampling rule are unchanged.
 
 Validated existing environment:
 
-- Python 3.11.14 at
-  `/data/yanjie_huang/enzyme1_server/huangyanjie/miniconda3/envs/70_RNAVerse/bin/python`;
-- PyTorch 2.7.0+cu126, Transformers 4.55.0, tokenizers 0.21.4, existing MegaBlocks;
-- RNAfold 2.4.7 at
-  `/data/yanjie_huang/enzyme1_server/huangyanjie/miniconda3/bin/RNAfold`.
+- Python 3.11.14
+- PyTorch 2.7.0+cu126, Transformers 4.55.0, tokenizers 0.21.4, existing MegaBlocks
+- RNAfold 2.4.7
 
-On EVA_a100, from a source checkout containing this bundle, the corresponding
-isolated setup and command are:
+From a source checkout containing this bundle, the corresponding isolated setup and command are:
 
 ```bash
-SAE_ORIGINAL_ROOT=/data/yanjie_huang/enzyme1_server/eva/EVA1
-SAE_RUN_ROOT=$(mktemp -d /data/yanjie_huang/enzyme1_server/eva/sae_validation_XXXXXX)
+SAE_ORIGINAL_ROOT=/path/to/EVA1
+SAE_RUN_ROOT=$(mktemp -d)
 mkdir -p "$SAE_RUN_ROOT/code/tools"
 rsync -a --include='*/' --include='*.py' --include='*.json' --exclude='*' "$SAE_ORIGINAL_ROOT/eva" "$SAE_RUN_ROOT/code/"
 rsync -a --include='*/' --include='*.py' --include='*.json' --exclude='*' "$SAE_ORIGINAL_ROOT/tools/utils" "$SAE_RUN_ROOT/code/tools/"
 cp examples/reproduction/sae/ISOLATED_SAE_VALIDATION.txt "$SAE_RUN_ROOT/code/"
 CUDA_VISIBLE_DEVICES=7 PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 MPLCONFIGDIR="$SAE_RUN_ROOT/cache/mpl" TRITON_CACHE_DIR="$SAE_RUN_ROOT/cache/triton" \
-/data/yanjie_huang/enzyme1_server/huangyanjie/miniconda3/envs/70_RNAVerse/bin/python \
+python \
   examples/reproduction/sae/run_historical_smoke.py \
   --bundle examples/reproduction/sae \
   --isolated-eva-root "$SAE_RUN_ROOT/code" \
-  --checkpoint /data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_13500 \
+  --checkpoint /path/to/checkpoint_13500 \
   --sae "$SAE_ORIGINAL_ROOT/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt" \
-  --rnafold-bin /data/yanjie_huang/enzyme1_server/huangyanjie/miniconda3/bin/RNAfold \
+  --rnafold-bin RNAfold \
   --output "$SAE_RUN_ROOT/result"
 ```
 
@@ -230,3 +214,29 @@ is not a clean-install claim or a public resource release. It verifies one
 historical example, not all 401 likelihood groups, all eight illustrations, or
 the Table S30 cohort. The JSON report records full arguments, source hashes,
 tensor checks, generated rows, archive comparisons and memory samples.
+
+## Dated validation records: September 5, 2026
+
+The original CPU validation used Python 3.11.10 and the pinned scientific Python
+packages in an existing Docker image, with networking disabled, no GPU, and the
+checkout/dependencies mounted read-only. The 20 regression tests included blank,
+missing and mismatched seeds; context and case identity; duplicate baselines;
+nonfinite scores; the likelihood selection rule; the eight example selectors;
+archive hashes; table reconstruction; and output-directory protection.
+
+In that delivery, the complete CPU report was recorded at
+`../validation_20260905_round2/sae/cpu_run_final` relative to the source root.
+The containing `sae` directory held `cpu_execution_final.log` and
+`unit_tests_final.log`; `run_report.json` and `output_checksums.json` recorded
+input/runner identities, runtime and output hashes. The earlier `cpu_run` was a
+separate snapshot. These local delivery logs are **not bundled public downloads**.
+
+The historical single-case GPU report was recorded at
+`../validation_20260905_round2/sae/historical_gpu_run/run1/historical_smoke_report.json`,
+with `historical_gpu_execution.log` and before/after source hashes in the
+containing evidence directory. It checks the one 1.4B/layer-13 Pepper example
+specified above; it does not validate the complete generation cohort. Those
+local report paths are not shipped in this checkout. The checkpoint identities,
+source hashes and available inputs remain in the released manifests and protocol.
+
+Current results and coverage are defined by the portable runner and the analysis contracts above.

@@ -66,7 +66,10 @@ historical `moe_world_size` from 4 to 1; this workflow uses one GPU.
 The clean-environment run completed inference, metric calculation and plotting
 for all 135 sequences, with a Spearman correlation of **0.84** (rounded to
 two decimal places). [Expected outputs](../examples/reproduction/milena_14b/expected/README.md)
-provide the predictions and execution records.
+provide the predictions and execution records. The full-precision correlation
+is 0.8394237924835843, compared with the archived 0.8360456283218484
+(difference 0.0033781641617359748). Both round to 0.84; this is rounded agreement,
+not equality of prediction vectors or full-precision metrics.
 
 That run took 12.08 seconds for inference and 23.40 seconds for the runner,
 with 3,157,299,200 bytes (2.94 GiB) peak PyTorch-allocated GPU memory on an
@@ -110,7 +113,7 @@ machinery; it does not rerun large-scale pretraining.
 - [Fine-tuning](../training/finetune/aptamer/script/README.md): checkpoint, data and container paths.
 - [CLI guide](USAGE.md): inputs, conditioning and task parameters.
 - [Paper workflows](PAPER_WORKFLOWS.md): result/resource mapping and omitted components.
-- [Reviewer requirements](REVIEWER_REQUIREMENTS.md): six requests and supporting evidence.
+- [Workflow coverage](PAPER_WORKFLOWS.md#software-workflow-coverage): supported capabilities and evidence.
 
 ## Other analyses and historical sources
 
@@ -130,3 +133,35 @@ and [SAE analyses](SAE_REPRODUCTION.md) distinguish stored-result calculations
 from inference. Sources under `examples/reproduction/benchmark/upstream/` and
 `examples/reproduction/sae/archive/` preserve historical paths and behavior. Follow the
 documented portable entry points instead of executing these archives unchanged.
+
+## Additional training and steering checks
+
+The small [training configurations](../training/configs/) exercise trainer setup,
+forward/backward steps and DCP/PT checkpoint reloads. `output_token_mask:
+legacy_generation` retains the historical CLM mask; mixed/completion training
+uses `output_token_mask: none` because GLM end tokens are outside that CLM mask.
+These settings are explicit in the smoke configurations and do not identify
+every original manuscript training run.
+
+```bash
+python scripts/smoke_workflows.py --checkpoint checkpoint/EVA_21M --output results/workflow_smoke
+python tools/generate.py --checkpoint checkpoint/EVA_21M --format clm --num_seqs 1 --max_length 32 --min_length 1 --output results/generated.fa
+python tools/directed_evolution.py --checkpoint checkpoint/EVA_21M --input tests/data/train_smoke.fasta --iterations 1 --mutations 1 --beam_width 2 --output_count 1 --output results/evolved.fa
+```
+
+The workflow also checks both SAE trainers on EVA-21M activations at layer 1.
+SAE wrappers use the running `eva-repro` container or `EVA_SAE_LOCAL=1` for an
+existing local runtime; the FASTA split and checkpoint are explicit inputs.
+Missing dependencies, failed hidden extraction, nonfinite values and zero
+optimizer steps are execution errors.
+
+With the generated tiny SAE and Matplotlib installed (`.[steering]`), a pipeline
+check can use arbitrary diagnostic features and constant clamp values:
+
+```bash
+python tools/sae_steering.py --checkpoint checkpoint/EVA_21M --sae results/workflow_smoke/batch_topk/checkpoint_step2.pt --layer 1 --features-a 0 --features-b 1 --scales 0,1 --scale-source constant --clamp-value 1 --prefix ACGUACGU --target ACGU --suffix ACGUACGU --out-prefix results/steering_smoke
+```
+
+This tests the intervention machinery. The separate historical 1.4B/layer-13
+single-case inference and its checkpoint/argument bindings are documented in
+[SAE reproduction](SAE_REPRODUCTION.md#historical-14blayer-13-single-case-inference).

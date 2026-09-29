@@ -7,8 +7,7 @@
   "batch_size": 45,
   "total_batches": 3,
   "condition": "none",
-  "output_directory_suffix": "scores_original_data_wotag",
-  "current_output_sha256": "8d5b47937e431acbe3684884291d5b9372a67b3d3461f5ba5c4eb9085af478c1",
+  "current_output_sha256": "0e4c9b57a27557ede491f317f5ccf5974cc8eae27010c81777e3efd99e8a3a8d",
   "archive_output_byte_identical": true,
   "causal_explanation_of_score_difference": "Not established; batch-size difference is documented, not tested by changing the frozen single-sample protocol",
   "limitation": "The run log identifies an output directory but does not hash the model or producer source. Current producer scripts may have changed since execution."

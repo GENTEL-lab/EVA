@@ -2,8 +2,7 @@
 """SAE feature steering during GLM generation.
 
 This script tests whether steering SAE features actually changes what
-the model GENERATES, not just token probabilities. This directly addresses
-the reviewer concern about demonstrating "causal manipulation of features."
+the model GENERATES, not just token probabilities.
 
 Key idea:
   1. Take a fixed prefix + suffix (same prompt for all conditions)

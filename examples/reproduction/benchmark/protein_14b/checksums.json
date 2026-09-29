@@ -1,0 +1,7 @@
+{
+  "data/samples.csv": "d1e35eecc58a15bf8c74a1f64813f5341dcdea9ad685cce908e7a9c0287f1bfd",
+  "manifest.json": "e50efea51c22b95b39f053214426ba4b4cc558b56380b63797e701ec360ff480",
+  "results/metrics.csv": "cb0396682aa67cca0c664aec4433abcb31fcd88c0942cb40929b0acaf3c2cfed",
+  "results/predictions.csv": "dd808654592fa5495723ba9b321545b6a4eb72a15c9a250f229799661306c4a7",
+  "results/summary.json": "3839687af4af9a45d917d030ee7e8602805b84e115c5f7d31fccd7ae69927aff"
+}

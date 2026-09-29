@@ -10,8 +10,8 @@ from typing import List, Dict, Any
 from .base_adapter import BaseAdapter
 
 # Paths
-PREDICT_SCRIPT = "/data/yanjie_huang/rna_benchmark/z_rnagym_70/RNAVerse/tools/predict.py"
-CONDA_SH = "/home/huangyanjie/miniconda3/etc/profile.d/conda.sh"
+PREDICT_SCRIPT = "rna_benchmark/z_rnagym_70/RNAVerse/tools/predict.py"
+CONDA_SH = "miniconda3/etc/profile.d/conda.sh"
 CONDA_ENV = "70_RNAVerse"
 
 
@@ -57,7 +57,7 @@ class EVARNAAdapter(BaseAdapter):
         eva_batch_size = self.config.get('batch_size', batch_size)
 
         # Create temp output file
-        tmp_dir = '/data/yanjie_huang/biollm_benchmark/tmp'
+        tmp_dir = 'biollm_benchmark/tmp'
         os.makedirs(tmp_dir, exist_ok=True)
         tmp_output_fd, tmp_output_path = tempfile.mkstemp(suffix='_output.json', dir=tmp_dir)
         os.close(tmp_output_fd)

@@ -2,7 +2,10 @@
 
 All 135 sequences were scored with the pinned public EVA-1.4B CLM artifact.
 The end-to-end run achieved a Spearman correlation of **0.84**, matching the
-reference result to two decimal places.
+reference result to two decimal places. The full values are 0.8394237924835843
+for this run and 0.8360456283218484 for the archived reference, a difference of
+0.0033781641617359748. The stored reports retain the full-precision difference
+and the nonidentical prediction-vector comparison.
 
 The directory contains saved predictions, environment records and execution
 reports. [The reproduction guide](../../../../docs/REPRODUCTION.md) describes

@@ -30,7 +30,7 @@ from collections import defaultdict
 # ----- paths -----
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
-sys.path.insert(0, '/data/yanjie_huang/eva/EVA1')
+sys.path.insert(0, 'eva/EVA1')
 
 from tools.utils.model.loader import ModelLoader
 
@@ -40,7 +40,7 @@ COMPLEMENTS = {"A": "U", "U": "A", "G": "C", "C": "G"}
 
 def load_model(checkpoint_dir, device):
     """Load EVA 1400M model."""
-    loader = ModelLoader(checkpoint_dir, model_code_path='/data/yanjie_huang/eva/EVA1/eva')
+    loader = ModelLoader(checkpoint_dir, model_code_path='eva/EVA1/eva')
     model, tokenizer = loader.load(device=device)
     model.eval()
     return model, tokenizer
@@ -568,9 +568,9 @@ def plot_fig6_style(all_results, out_prefix, top_feature, control_feature, d_hid
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint",
-                       default="/data/yanjie_huang/eva/EVA_checkpoint/1400M_1129/checkpoint_13500")
+                       default="eva/EVA_checkpoint/1400M_1129/checkpoint_13500")
     parser.add_argument("--sae",
-                       default="/data/yanjie_huang/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt")
+                       default="eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt")
     parser.add_argument("--device", default="cuda:7")
     parser.add_argument("--layer", type=int, default=13)  # layer 13 (1-indexed)
     parser.add_argument("--scales", default="-2,-1,-0.5,0,0.5,1,1.5,2,2.5,5")
@@ -578,7 +578,7 @@ def main():
     parser.add_argument("--scan-samples", type=int, default=500)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out-prefix",
-                       default="/data/yanjie_huang/eva/EVA1/data/sae_feature_steering/stem_steering_1400M/result")
+                       default="eva/EVA1/data/sae_feature_steering/stem_steering_1400M/result")
     parser.add_argument("--top-features", default="")
     parser.add_argument("--control-features", default="")
     parser.add_argument("--feature-max-json", default="")

@@ -19,11 +19,19 @@
 """
 
 import argparse
+import os
 import random
 import yaml
 import sys
 from pathlib import Path
 from datetime import datetime
+
+
+def _rnagen_scripts_dir() -> Path:
+    root = os.environ.get("RNA_BENCHMARK_ROOT")
+    if root:
+        return Path(root).expanduser().resolve() / "rnagen" / "scripts"
+    return Path(__file__).resolve().parent.parent / "rnagen" / "scripts"
 
 # 导入DNA/RNA转换工具
 sys.path.insert(0, str(Path(__file__).parent))
@@ -302,19 +310,16 @@ def run_complete_pipeline(args):
     print("步骤4: 运行Likelihood计算")
     print("="*60)
 
-    # 转换为容器路径
-    container_config = config_file.replace(
-        '/lnvme/home/huang_yan_jie/rna_benchmark/',
-        '/rna_benchmark/'
-    )
-
-    run_script = "/lnvme/home/huang_yan_jie/rna_benchmark/rnagen/scripts/run_likelihood.sh"
+    run_script = _rnagen_scripts_dir() / "run_likelihood.sh"
 
     print(f"\n执行命令:")
     print(f"bash {run_script} {config_file}")
     print(f"\n或者手动运行:")
-    print(f"cd /lnvme/home/huang_yan_jie/rna_benchmark/rnagen/scripts")
+    print(f"cd {run_script.parent}")
     print(f"./run_likelihood.sh {config_file}")
+    print(
+        "\n提示: 设置 RNA_BENCHMARK_ROOT 指向包含 rnagen/ 的 benchmark 根目录。"
+    )
 
     # 保存流程信息
     summary_file = Path(args.output_dir) / f"pipeline_summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt"
@@ -426,8 +431,8 @@ def main():
     parser.add_argument(
         '--checkpoint',
         type=str,
-        default='/rna_benchmark/rnagen/checkpoint_100M_1018',
-        help='RNAGen模型checkpoint路径（容器内路径）'
+        default='checkpoint/EVA_21M',
+        help='RNAGen/EVA checkpoint 路径（本地或容器内）'
     )
 
     parser.add_argument(
@@ -455,7 +460,7 @@ def main():
     parser.add_argument(
         '--output_dir',
         type=str,
-        default='/lnvme/home/huang_yan_jie/rna_benchmark/dna_rna_tools/output',
+        default=str(Path(__file__).resolve().parent / "output"),
         help='输出目录'
     )
 

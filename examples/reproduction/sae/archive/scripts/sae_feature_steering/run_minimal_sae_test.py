@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 
 # Add EVA paths
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1')
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1/scripts/sae_feature_steering')
+sys.path.insert(0, 'eva/EVA1')
+sys.path.insert(0, 'eva/EVA1/scripts/sae_feature_steering')
 
 import torch
 import torch.nn.functional as F
@@ -24,16 +24,16 @@ from eva_glm_sae_steering_fig6 import (
 # SAE Configurations
 SAE_CONFIGS = {
     "layer13_step200000": {
-        "path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
+        "path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
         "layer": 13,
     },
     "layer23_stable_step160000": {
-        "path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23_stable_lr3e-5_l1x3_noresample/checkpoints/checkpoint_step160000.pt",
+        "path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M_layer23_stable_lr3e-5_l1x3_noresample/checkpoints/checkpoint_step160000.pt",
         "layer": 23,
     },
 }
 
-EVA_CHECKPOINT = "/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
+EVA_CHECKPOINT = "eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
 
 CASE_3 = {
     "record_id": "Domingo_2018_tRNA_68",
@@ -186,8 +186,8 @@ def run_steering_test(sae_name, sae_config, case, scales, device):
         print("Loading model and SAE...")
         from eva_glm_sae_steering_fig6 import load_model as lm, load_sae as ls
         model, tokenizer = lm(argparse.Namespace(
-            checkpoint="/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_15000",
-            eva_root="/data/yanjie_huang/enzyme1_server/eva/EVA1",
+            checkpoint="eva/EVA_checkpoint/1400M_1129/checkpoint_15000",
+            eva_root="eva/EVA1",
             model_code_path=None,
             device=device
         ))

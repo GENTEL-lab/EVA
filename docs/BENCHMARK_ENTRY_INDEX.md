@@ -6,6 +6,7 @@ This index maps comparison-model families to the released entry files. Scoring c
 
 | Purpose | Released entry |
 |---|---|
+| EVA-1.4B protein benchmark | [scripts/reproduce_protein.py](../scripts/reproduce_protein.py), [protocol and inputs](BENCHMARK_PROTOCOLS.md#eva-14b-protein-benchmark) |
 | EVA sequence scoring | [tools/predict.py](https://github.com/GENTEL-lab/EVA/blob/v1.2.1/tools/predict.py) |
 | Representative end-to-end benchmark | [scripts/reproduce_milena.py](https://github.com/GENTEL-lab/EVA/blob/v1.2.1/scripts/reproduce_milena.py) |
 | Metrics from predictions and reference-table audit | [scripts/benchmark_release.py](https://github.com/GENTEL-lab/EVA/blob/v1.2.1/scripts/benchmark_release.py) |
@@ -25,7 +26,7 @@ This index maps comparison-model families to the released entry files. Scoring c
 | ESM-C | [evaluate_dms_esmc_domain.py](https://github.com/GENTEL-lab/EVA/blob/v1.2.1/examples/reproduction/benchmark/upstream/protein/evaluate_dms_esmc_domain.py) | Separate ESM-C scoring implementation and runtime. |
 | ProGen3 | [Original scoring CLI](https://github.com/Profluent-AI/progen3/blob/5c8c88c10b369a8c3044e11d586266f68dfca0bf/src/progen3/tools/score.py), [scorer](https://github.com/Profluent-AI/progen3/blob/5c8c88c10b369a8c3044e11d586266f68dfca0bf/src/progen3/scorer.py), [metric calculation](../examples/reproduction/benchmark/upstream/protein/scripts/calculate_progen3_spearman.py) | Fixed upstream model-scoring implementation followed by the released result-to-Spearman entry. |
 
-Historical workers retain their original paths and require the corresponding model-specific environment and checkpoints. The supported parameterized interfaces and expected prediction format are documented in [Benchmark protocols](BENCHMARK_PROTOCOLS.md). [Model resources](OFFICIAL_MODEL_RESOURCES.md) lists checkpoint sources.
+Historical workers require the corresponding model-specific environment and checkpoints. The supported parameterized interfaces and expected prediction format are documented in [Benchmark protocols](BENCHMARK_PROTOCOLS.md). [Model resources](OFFICIAL_MODEL_RESOURCES.md) lists checkpoint sources.
 
 ## ProGen3 source identity
 

@@ -68,9 +68,9 @@ SAE_CANDIDATES = {
     },
 }
 
-DEFAULT_EVA_ROOT = "/data/yanjie_huang/enzyme1_server/eva/EVA1"
-DEFAULT_CHECKPOINT = "/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
-DEFAULT_EXTRA_SITE_PACKAGES = "/data/yanjie_huang/enzyme1_server/huangyanjie/miniconda3/envs/70_RNAVerse/lib/python3.11/site-packages"
+DEFAULT_EVA_ROOT = "eva/EVA1"
+DEFAULT_CHECKPOINT = "eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
+DEFAULT_EXTRA_SITE_PACKAGES = "site-packages"
 
 
 # ============================================================================

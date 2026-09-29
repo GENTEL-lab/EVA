@@ -16,7 +16,7 @@ class CodonFMAdapter(BaseAdapter):
     """Adapter for CodonFM model - runs in independent Docker container per task"""
 
     # Host paths that map to container
-    HOST_WORKSPACE = "/data/yanjie_huang/rna_benchmark/CodonFM"
+    HOST_WORKSPACE = "rna_benchmark/CodonFM"
     CONTAINER_WORKSPACE = "/workspace"
 
     # Scoring script path (inside container)
@@ -72,7 +72,7 @@ class CodonFMAdapter(BaseAdapter):
         print(f"Starting independent container for task: {container_name}, GPU(s): {gpu_ids}")
 
         # Create temp output file
-        tmp_dir = '/data/yanjie_huang/biollm_benchmark/tmp'
+        tmp_dir = 'biollm_benchmark/tmp'
         os.makedirs(tmp_dir, exist_ok=True)
         tmp_output_path = os.path.join(tmp_dir, f'codonfm_scores_{uuid.uuid4().hex}.json')
 
@@ -89,7 +89,7 @@ class CodonFMAdapter(BaseAdapter):
                 '--name', container_name,
                 '-v', f'{self.HOST_WORKSPACE}:{self.CONTAINER_WORKSPACE}',
                 '-v', f'{self.HOST_WORKSPACE}/checkpoint:/data/checkpoints',
-                '-v', '/data/yanjie_huang/biollm_benchmark:/data/yanjie_huang/biollm_benchmark',
+                '-v', 'biollm_benchmark:biollm_benchmark',
                 '-v', '/tmp:/tmp',
                 '-d',  # Run in detached mode
                 'codon-fm-dev',

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
+from typing import Optional
 
 
 def project_root() -> Path:
@@ -21,5 +23,13 @@ def figures_dir() -> Path:
     return path
 
 
-def font_path() -> Path:
-    return project_root() / "examples" / "notebooks" / "design" / "fonts" / "arial.ttf"
+def font_path() -> Optional[Path]:
+    extra = os.environ.get("ARIAL_FONT_PATH")
+    if extra:
+        path = Path(extra).expanduser()
+        if path.is_file():
+            return path.resolve()
+    bundled = project_root() / "examples" / "notebooks" / "design" / "fonts" / "arial.ttf"
+    if bundled.is_file():
+        return bundled.resolve()
+    return None

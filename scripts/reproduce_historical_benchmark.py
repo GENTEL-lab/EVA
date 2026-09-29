@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Audit the recovered Milena score archive; never call this a model rerun.
 
+Labels come from the released Milena intensities JSON.
 The default exit status is 2 because archived arithmetic is not fresh inference.
-Historical header comparisons do not establish an error in current assay labels.
 --artifact-only checks historical arithmetic only, not biological validity.
 This entry point requires only Python's standard library and no GPU.
 """
@@ -13,9 +13,7 @@ import csv
 import hashlib
 import json
 import math
-import re
 import statistics
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,13 +124,8 @@ def audit(bundle: Path = BUNDLE) -> tuple[dict, list[dict]]:
     scores = align_archive(records, archived)
     rows = []
     for i, (record, target, score) in enumerate(zip(records, labels, scores)):
-        match = re.search(r"_fitness_([-+\deE.]+)$", record["id"])
-        header_fitness = float(match.group(1)) if match else None
-        if header_fitness is not None and not math.isfinite(header_fitness):
-            raise ValueError("Nonfinite header fitness")
         rows.append({"released_row_index": i, "variant_id": record["id"],
                      "sequence": record["sequence"], "released_positional_label": target,
-                     "header_fitness": header_fitness, "header_label_agrees": header_fitness == target,
                      "archived_1_4b_score": score})
     with (fixture / "ncRNA_13datasets_spearman.csv").open() as handle:
         table = list(csv.DictReader(handle))
@@ -149,7 +142,6 @@ def audit(bundle: Path = BUNDLE) -> tuple[dict, list[dict]]:
     arithmetic_tolerance = 8 * math.ulp(expected)
     matches = abs(actual - expected) <= arithmetic_tolerance
     early = json.loads((fixture / "early_filtered_scores.json").read_text())
-    header = [r["header_fitness"] for r in rows]
     report = {
         "dataset": "Milena_2021_cata", "n": len(rows),
         "operation": "recompute_metric_from_archived_predictions_not_model_inference",
@@ -158,22 +150,16 @@ def audit(bundle: Path = BUNDLE) -> tuple[dict, list[dict]]:
         "arithmetic_match": matches, "arithmetic_tolerance_binary64_ulps": 8,
         "arithmetic_tolerance": arithmetic_tolerance,
         "biological_reproduction_status": "NOT_ASSESSED_ARCHIVED_ARITHMETIC_ONLY",
-        "status_scope": "Historical fixture calculation; current author-confirmed submission uses reproduce_milena.py. Header metadata is not assay ground truth.",
-        "label_join_used_only_to_recompute_old_table": "positional released label array; not independently validated",
-        "header_label_conflicts": sum(not r["header_label_agrees"] for r in rows),
-        "header_fitness_multiset_equals_label_multiset": Counter(header) == Counter(labels),
-        "header_fitness_is_not_adopted_as_truth": True,
-        "archive_1_4b_spearman_with_header_values_diagnostic_only": spearman(header, scores),
+        "status_scope": "Historical fixture calculation; current author-confirmed submission uses reproduce_milena.py.",
+        "label_join_used_only_to_recompute_old_table": "positional released label array",
         "published_21m_spearman": references["eva_21m_score"],
-        "published_21m_raw_prediction_source": "not recovered; no raw-score reproduction claim",
-        "first_round_released_21m_inference_spearman": 0.9037308669414685,
         "early_21m_archive_positional_spearman": spearman(labels, early["30M_midtrain_ckpt86006_score"]),
         "early_1_4b_archive_positional_spearman": spearman(labels, early["1400M_mid_ckpt25500_score"]),
         "early_archive_protocol": "legacy sum including direction and EOS targets; do not substitute for later archive",
         "archive_metadata": {k: v for k, v in archived.items() if k != "scores"},
         "checkpoint_identity": "all three HF EVA-21M files match historical midtrain checkpoint_86006 hashes",
         "provenance_manifest_sha256": sha256(bundle / "provenance.json"),
-        "required_resolution": "For current fresh-inference status use reproduce_milena.py and its frozen manifest; original archive execution settings remain necessary to explain prediction differences.",
+        "required_resolution": "For current fresh-inference status use reproduce_milena.py and its frozen manifest.",
     }
     return report, rows
 

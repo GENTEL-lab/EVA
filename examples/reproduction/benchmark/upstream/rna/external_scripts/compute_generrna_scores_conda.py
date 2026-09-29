@@ -86,7 +86,7 @@ def compute_log_likelihoods_via_conda(fasta_file, ckpt_path, tokenizer_path, dev
     cmd = [
         'bash', '-c',
         f'''
-        source /home/huangyanjie/miniconda3/etc/profile.d/conda.sh && \
+        source miniconda3/etc/profile.d/conda.sh && \
         conda activate hf_model && \
         python {calculate_script} \
             --input_file {fasta_file} \

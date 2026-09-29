@@ -303,11 +303,11 @@ def main():
     parser = argparse.ArgumentParser(description='位置消融实验：premature stop codon 位置对 AUROC 的影响')
 
     parser.add_argument('--checkpoint', type=str,
-                       default='/data/yanjie_huang/eva/EVA_checkpoint/30M_1124/checkpoint-56844',
+                       default='eva/EVA_checkpoint/30M_1124/checkpoint-56844',
                        help='模型 checkpoint 路径')
     parser.add_argument('--device', type=str, default='cuda:1', help='计算设备')
     parser.add_argument('--dataset', type=str,
-                       default='/data/yanjie_huang/rna_benchmark/interpretability/zeroshot_essentiality/output/essentiality_dataset.json',
+                       default='rna_benchmark/interpretability/zeroshot_essentiality/output/essentiality_dataset.json',
                        help='essentiality 数据集路径')
     parser.add_argument('--sample', type=int, default=100,
                        help='每个物种采样数量（默认100）')

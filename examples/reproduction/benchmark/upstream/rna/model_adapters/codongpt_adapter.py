@@ -21,7 +21,7 @@ class CodonGPTAdapter(BaseAdapter):
     def setup_environment(self):
         """Check CodonGPT script"""
         compute_script = os.path.join(
-            '/data/yanjie_huang/rna_benchmark/benchmark_rnagen/scripts/codongpt',
+            'rna_benchmark/benchmark_rnagen/scripts/codongpt',
             'compute_codongpt_ll.py'
         )
 
@@ -47,7 +47,7 @@ class CodonGPTAdapter(BaseAdapter):
 
         # Get compute script path
         compute_script = os.path.join(
-            '/data/yanjie_huang/rna_benchmark/benchmark_rnagen/scripts/codongpt',
+            'rna_benchmark/benchmark_rnagen/scripts/codongpt',
             'compute_codongpt_ll.py'
         )
 

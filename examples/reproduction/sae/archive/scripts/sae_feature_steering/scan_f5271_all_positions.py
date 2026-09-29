@@ -13,8 +13,8 @@ import sys
 import argparse
 from pathlib import Path
 
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1')
-sys.path.insert(0, '/data/yanjie_huang/enzyme1_server/eva/EVA1/scripts/sae_feature_steering')
+sys.path.insert(0, 'eva/EVA1')
+sys.path.insert(0, 'eva/EVA1/scripts/sae_feature_steering')
 
 import torch
 import torch.nn.functional as F
@@ -25,12 +25,12 @@ from eva_glm_sae_steering_fig6 import (
 )
 
 
-DEFAULT_EVA_ROOT = "/data/yanjie_huang/enzyme1_server/eva/EVA1"
-DEFAULT_CHECKPOINT = "/data/yanjie_huang/enzyme1_server/eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
+DEFAULT_EVA_ROOT = "eva/EVA1"
+DEFAULT_CHECKPOINT = "eva/EVA_checkpoint/1400M_1129/checkpoint_15000"
 
 SAE_CONFIGS = {
     "layer13_step200000": {
-        "path": "/data/yanjie_huang/enzyme1_server/eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
+        "path": "eva/EVA1/notebooks/interpretability_analysis/sae_repro_release/outputs/sae_l1_penalty_1400M/checkpoints/checkpoint_step200000.pt",
         "layer": 13,
     },
 }
@@ -48,7 +48,7 @@ def parse_args():
     parser.add_argument("--feature-id", type=int, default=5271)
     parser.add_argument("--sae", default="layer13_step200000")
     parser.add_argument("--case-index", type=int, default=3, help="Domingo case 3")
-    parser.add_argument("--cases-json", default="/data/yanjie_huang/enzyme1_server/eva/EVA1/data/sae_feature_steering/rnafold_cases/domingo2018_trna_cases.json")
+    parser.add_argument("--cases-json", default="eva/EVA1/data/sae_feature_steering/rnafold_cases/domingo2018_trna_cases.json")
     parser.add_argument("--scale", type=float, default=2.5, help="Steering scale")
     parser.add_argument("--out-prefix", required=True)
     parser.add_argument("--device", default="cuda:0")

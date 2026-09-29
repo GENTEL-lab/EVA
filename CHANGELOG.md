@@ -6,7 +6,7 @@
 - Separate full-runtime dense validation from the required zero-skip CPU regression suite.
 - Publish checkpoint and dataset revisions, SHA256 inventories and manuscript-to-artifact mappings.
 - Index the fixed original ProGen3 scoring implementation and clarify benchmark entry roles.
-- Consolidate reviewer documentation links and report the representative benchmark correlation to two decimal places while preserving raw results.
+- Consolidate documentation links and report the representative benchmark correlation to two decimal places while preserving raw results.
 
 Code archive: https://doi.org/10.6084/m9.figshare.33490096.v4.
 The v1.2.0 tag and archive remain unchanged.
@@ -31,7 +31,7 @@ their existing names. Updated guides show the new source-file paths.
 
 ### Other improvements
 
-- Organize task guides, resource information and reviewer evidence around a concise README.
+- Organize task guides and resource information around a concise README.
 - Separate successful Milena execution from optional strict reference comparison.
 - Add CPU regression, packaging, documentation and citation checks, with separate external-resource reporting.
 

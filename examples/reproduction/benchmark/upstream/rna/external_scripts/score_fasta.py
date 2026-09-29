@@ -195,7 +195,7 @@ def main():
 
     # 切换到 evo2 目录（确保能找到 configs/ 目录）
     import os
-    evo2_dir = '/data4/huangyanjie/rna_benchmark/evo2_test/evo2'
+    evo2_dir = 'rna_benchmark/evo2_test/evo2'
     if os.path.exists(evo2_dir):
         os.chdir(evo2_dir)
         print(f"工作目录: {os.getcwd()}")

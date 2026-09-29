@@ -16,9 +16,9 @@ from matplotlib import rcParams
 from scipy import stats
 
 
-BASE_DIR = Path("/data/yanjie_huang/enzyme1_server/eva/EVA1/data/sae_feature_steering")
+BASE_DIR = Path("eva/EVA1/data/sae_feature_steering")
 DATA_DIR = BASE_DIR / "rnafold_cases"
-OUT_DIR = BASE_DIR / "yanjie" / "figures"
+OUT_DIR = BASE_DIR / "figure_reproduction" / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 DATASETS = [

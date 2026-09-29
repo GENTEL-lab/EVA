@@ -414,10 +414,10 @@ def plot_results(results, out_prefix, top_feature, control_feature, d_hidden):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", default="/data/yanjie_huang/eva/EVA_checkpoint/244M_1125/checkpoint-14765")
-    parser.add_argument("--sae", default="/data/yanjie_huang/rna_benchmark/interpretability/DSSR_sequences/sae_interplm_v2_1M/sae_layer13.pt")
+    parser.add_argument("--checkpoint", default="eva/EVA_checkpoint/244M_1125/checkpoint-14765")
+    parser.add_argument("--sae", default="rna_benchmark/interpretability/DSSR_sequences/sae_interplm_v2_1M/sae_layer13.pt")
     parser.add_argument("--sae-mode", default="interplm", choices=["auto", "batch_topk", "interplm"])
-    parser.add_argument("--eva-root", default="/data/yanjie_huang/eva/EVA1")
+    parser.add_argument("--eva-root", default="eva/EVA1")
     parser.add_argument("--model-code-path", default=None)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--layer", type=int, default=12)  # 0-indexed: layer 13 in 1-indexed

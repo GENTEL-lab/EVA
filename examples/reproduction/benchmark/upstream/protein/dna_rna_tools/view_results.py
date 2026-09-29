@@ -172,7 +172,7 @@ def main():
             print("1. 请先运行likelihood计算:")
             print("   python protein_to_rna_likelihood_pipeline.py --length 30 --auto_run")
             print("\n2. 或者手动运行:")
-            print("   cd /lnvme/home/huang_yan_jie/rna_benchmark/rnagen/scripts")
+            print("   cd $RNA_BENCHMARK_ROOT/rnagen/scripts")
             print("   ./run_likelihood.sh <配置文件路径>")
             print("\n3. 查看所有配置文件:")
             print("   ls -lht output/config_*.yaml")

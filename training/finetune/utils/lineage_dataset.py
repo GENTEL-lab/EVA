@@ -817,14 +817,14 @@ class LineageRNASequenceProcessor:
 
         for _ in range(span_config.max_num_spans):
             # 检查预算
-            if remaining_budget < 4: #如果预算只剩渣渣（例如 < 4bp），就不硬凑了
+            if remaining_budget < 4:
                 break
 
             # 🔄 修正：先过滤分布，再采样（Downgrade Strategy）
             # 2.1 Filter: 过滤掉 μ > remaining_budget 的分布
             available_distributions = [
                 (mu, sigma) for mu, sigma in span_config.span_distributions
-                if mu * 0.8 <= remaining_budget #宽松过滤：只要均值不超过预算太多（比如预算是均值的80%以上），可以尝试采样再截断
+                if mu * 0.8 <= remaining_budget
             ]
 
             # 2.2 Fallback: 如果没有合法分布，直接使用剩余预算

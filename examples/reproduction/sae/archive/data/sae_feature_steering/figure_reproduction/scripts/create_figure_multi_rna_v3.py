@@ -27,11 +27,14 @@ from matplotlib.patches import Patch
 from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from matplotlib import font_manager, rcParams
 
-# Set Arial font globally, larger sizes
-ARIAL_FONT = "/data/yanjie_huang/enzyme1_server/fonts/arial.ttf"
-font_manager.fontManager.addfont(ARIAL_FONT)
-rcParams['font.family'] = 'sans-serif'
-rcParams['font.sans-serif'] = ['Arial']
+# Optional Arial (not redistributed); fall back to DejaVu Sans
+_arial = os.environ.get("ARIAL_FONT_PATH")
+if _arial and os.path.isfile(_arial):
+    font_manager.fontManager.addfont(_arial)
+    rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
+else:
+    rcParams["font.sans-serif"] = ["DejaVu Sans", "sans-serif"]
+rcParams["font.family"] = "sans-serif"
 rcParams['font.size'] = 14
 rcParams['axes.titlesize'] = 16
 rcParams['axes.labelsize'] = 14
@@ -39,9 +42,9 @@ rcParams['pdf.fonttype'] = 42
 rcParams['ps.fonttype'] = 42
 rcParams['svg.fonttype'] = 'none'
 
-RNAplot_BIN = "/data/yanjie_huang/enzyme1_server/huangyanjie/miniconda3/bin/RNAplot"
+RNAplot_BIN = "RNAplot"
 TEMP_DIR = "/tmp/rnaplot_fig_multi_v3"
-OUTPUT_DIR = "/data/yanjie_huang/enzyme1_server/eva/EVA1/data/sae_feature_steering/yanjie/figures"
+OUTPUT_DIR = "eva/EVA1/data/sae_feature_steering/figure_reproduction/figures"
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 
@@ -62,7 +65,7 @@ RNA_COLORS = {
     'Aptamer (Okra)': '#0984e3',
 }
 
-DATA_DIR = "/data/yanjie_huang/enzyme1_server/eva/EVA1/data/sae_feature_steering/rnafold_cases"
+DATA_DIR = "eva/EVA1/data/sae_feature_steering/rnafold_cases"
 
 CASES = [
     # 1. milena catalytic RNA
@@ -70,7 +73,7 @@ CASES = [
         "name": "milena_cata",
         "rna_type": "Catalytic",
         "rna_name": "Milena Catalytic RNA",
-        "record_id": "U33G_fitness_0.01215",
+        "record_id": "U33G",
         "cases_json": f"{DATA_DIR}/milena2021_cata_structure_switch_cases.json",
         "gen_csv": f"{DATA_DIR}/milena2021_cata_generation_v2_rows.csv",
         "steering_label": "0×",

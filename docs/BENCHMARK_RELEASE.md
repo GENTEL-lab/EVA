@@ -2,8 +2,8 @@
 
 This integrated component provides a CPU-only, standard-library evaluation layer and
 a companion notebook. It is not a complete release of all model-inference
-workflows. See RELEASE_STATUS.md for the current candidate publication status.
-Original datasets, manuscript results and existing source files are unchanged.
+workflows. See [release status](RELEASE_STATUS.md) for versioned releases and validation.
+The evaluator reads supplied inputs and writes results to a new output directory.
 
 ## Installation and scope
 
@@ -53,9 +53,9 @@ Domingo_2018_tRNA. The report includes the model-by-model counts. Whether these
 differences reflect a documented exclusion, wild-type handling or a defect has
 not been established. The command therefore writes a report and diagnostic SVGs
 but returns **2**, exposing missing coverage and unresolved cohort differences.
-Confirm the final manuscript's intended model scope before treating the plotting
-declaration as a paper requirement. Do not invent scores or remove a required
-model simply to make the check pass.
+The declared scope comes from the plotting configuration; correspondence to the
+final manuscript scope requires its model list. Missing scores remain missing
+in the report, and all declared models remain in the coverage check.
 
 These inputs are already-computed per-assay correlations. Aggregation and
 plotting cannot recover per-sequence predictions or reproduce inference.
@@ -79,10 +79,7 @@ python scripts/benchmark_release.py audit-reference \
 ```
 
 The candidate has **510/510 metric cells** under the plotter's declared scope,
-including all 240 protein cells. Overall exit status remains 2 because the four
-ncRNA sample-count differences remain unresolved. Coverage completion and
-sample-count consistency are separate report fields. Confirm final paper scope
-and source lineage before incorporating the candidate into a public release.
+including all 240 protein cells. The candidate is provided separately.
 
 ## B. Keyed predictions to correlations and plot-compatible tables
 
@@ -91,10 +88,10 @@ Prepare two ordinary CSVs per dataset/model combination:
 * labels: `variant_id,sequence,label`
 * predictions: `variant_id,sequence,score`
 
-Use stable original IDs and actual source sequences. Preserve original labels.
-Do not generate IDs after independently sorting files, join by row number, use
-another model to fill missing predictions, or infer experimental readouts from
-sequence names. The label and prediction ID sets must match exactly.
+Use stable original IDs, source sequences and experimental labels. The evaluator
+joins records by ID and checked sequence. Each prediction comes from the named
+model; missing predictions remain missing. The label and prediction ID sets
+must match exactly.
 
 Complete `examples/reproduction/benchmark_release/evaluation_manifest.template.json` in a
 new file. Its null fields are deliberately unusable until real values are
@@ -117,14 +114,15 @@ python scripts/benchmark_release.py evaluate \
 The tool calculates signed Spearman using average ranks for ties. Across assays
 it reports the mean absolute Spearman, matching the inspected plotting code's
 aggregation; this is distinct from taking the absolute value after averaging.
-It does not change score signs or select a scoring objective to match a table.
+Scores are evaluated with their supplied signs and recorded scoring objective.
 
 All required pairs must finish before `metrics_long.csv` and `metrics_wide.csv`
 are exported. The long format has `Dataset,Model,Spearman,N_samples,Spearman_abs`
 for RNA plotting; the wide format has `Model,<assay1>,...` for protein plotting.
 An absent pair disables complete-cohort aggregation for the affected model.
-Do not replace published summary files until the complete scope and provenance
-have been reviewed. The output directory must not already exist.
+Generated summaries are written separately from the reference tables. Their
+scope and provenance are recorded in the report. The output directory must not
+already exist.
 
 The report records every completed pair, missing pair, malformed prediction,
 input hash and script hash. Source declarations and inference provenance fields
@@ -153,22 +151,21 @@ The source contains these entry points; see REPRODUCTION.md for the new pinned 1
 
 | Workflow | Existing relative entry | Remaining requirement |
 |---|---|---|
-| EVA representative assay | `scripts/reproduce_dms.py` | Resolve original label/invocation mismatch; do not call the previous 21M run a numerical match |
-| Historical EVA archive | `scripts/reproduce_historical_benchmark.py` | Arithmetic only; unresolved label provenance stays visible |
+| EVA representative assay | `scripts/reproduce_milena.py` | Pinned 1.4B workflow and comparison in [Reproduction](REPRODUCTION.md). |
+| Historical EVA archive | `scripts/reproduce_historical_benchmark.py` | Stored-prediction arithmetic; historical sequence/readout provenance is documented separately. |
 | Bounded RNA MLM / native ESM | `examples/reproduction/benchmark/run_competitor.py` | Correct per-model objective, weights, runtime and assay manifest; not interchangeable with all competing methods |
-| Historical multi-model adapters | `examples/reproduction/benchmark/upstream/rna/` | Port original verified configs and external workers; legacy absolute paths are not reader instructions |
+| Historical multi-model adapters | `examples/reproduction/benchmark/upstream/rna/` | Port original verified configs and external workers; set local checkpoint paths before execution. |
 | Protein model adapters | `examples/reproduction/benchmark/upstream/protein/` | Original reference/codon/domain/ensemble conventions and exact model versions; not all methods are complete |
 
-Those files belong to the existing full-source repair, not this small overlay.
-Their presence is not a fresh execution result. This supplement performs no GPU
-work, fine-tuning, training, sequence generation or optimization. It supplies the
-downstream contract that their validated predictions should satisfy.
+These entries are included in the full source checkout. This evaluation
+component performs CPU metric calculations on their exported predictions; model
+inference and training run through the separate entries above.
 
 For each fresh run, preserve the exact checkpoint revision/hash, tokenizer hash,
 code revision, environment, original command/config, scored-token exclusions,
 reduction, conditioning, length policy, seed, output IDs and execution log.
 Record elapsed time and peak device memory from an actual representative run.
-Do not promise a runtime or hardware requirement based only on model size.
+Runtime and memory measurements apply to the recorded workload and hardware.
 
 ## Data release arrangement
 
@@ -180,9 +177,9 @@ model-host revision or an archival deposit where redistribution is permitted.
 Separate downloads for (1) cached-result analysis, (2) fresh inference inputs and
 weights, and (3) optional training reproduction. Full training corpora must not
 be mandatory for opening figures or evaluating already released weights.
-Do not advertise a complete workflow until its required package is actually
-accessible, downloaded into a clean directory, hash-verified and executed.
+A workflow validation record identifies the downloaded resources, verified
+hashes, clean environment and completed execution.
 
-No deposit DOI or public download URL is fabricated here. Zenodo/GitHub
-publication, checkpoint-to-paper binding, missing original inputs and complete
-competitor inference are still release gates, not completed steps.
+The source releases and code archive are listed in [release status](RELEASE_STATUS.md).
+Those publication records are separate from outstanding per-method checkpoint
+bindings, original inputs and complete competitor inference coverage.

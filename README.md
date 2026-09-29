@@ -119,6 +119,13 @@ Spearman correlations in this guide are rounded to two decimal places.
 |---|---|
 | New-inference Spearman | **0.84** |
 | Archived reference | **0.84** |
+
+The full-precision values are 0.8394237924835843 (new inference) and
+0.8360456283218484 (archived reference), a difference of 0.0033781641617359748.
+Both round to 0.84; the prediction vectors and full-precision correlations differ.
+
+| Runtime measurement | Recorded result |
+|---|---|
 | Scoring time | About **12 seconds** for all 135 sequences |
 | Peak PyTorch-allocated GPU memory | **2.94 GiB** |
 | Environment | One NVIDIA A100-SXM4-80GB; batch size 1; pinned Docker runtime |
@@ -137,7 +144,7 @@ paper experiment. See [dated validation records](docs/RELEASE_STATUS.md).
 
 [Protocol & outputs](docs/REPRODUCTION.md) &nbsp; · &nbsp;
 [Paper workflow coverage](docs/PAPER_WORKFLOWS.md) &nbsp; · &nbsp;
-[Reviewer requirements](docs/REVIEWER_REQUIREMENTS.md)
+[Validation records](docs/RELEASE_STATUS.md)
 
 <a id="detailed-guides-and-previous-links"></a>
 

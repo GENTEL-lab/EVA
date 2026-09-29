@@ -35,7 +35,7 @@ import os
 DEFAULT_DOCKER_CONTAINER = "rnagen5"
 DOCKER_CONTAINER_NAME = os.environ.get("RNAGEN_DOCKER_NAME", DEFAULT_DOCKER_CONTAINER)
 DOCKER_TEMP_DIR = "/rna-multiverse/benchmark_rnagen/tmp"  # 容器内路径
-HOST_TEMP_DIR = "/data4/huangyanjie/rna_benchmark/benchmark_rnagen/tmp"  # 宿主机路径
+HOST_TEMP_DIR = "rna_benchmark/benchmark_rnagen/tmp"  # 宿主机路径
 
 
 def check_docker_container():
@@ -122,9 +122,9 @@ def compute_log_likelihoods_via_docker(fasta_file, checkpoint_path, device='cuda
     docker_script_path = f"{DOCKER_TEMP_DIR}/compute_ll_for_new_models.py"
 
     # 转换checkpoint路径：宿主机路径 -> 容器内路径
-    # 宿主机: /data4/huangyanjie/rna_benchmark/... -> 容器内: /rna-multiverse/...
-    if checkpoint_path.startswith('/data4/huangyanjie/rna_benchmark/'):
-        docker_checkpoint_path = checkpoint_path.replace('/data4/huangyanjie/rna_benchmark/', '/rna-multiverse/')
+    # 宿主机: rna_benchmark/... -> 容器内: /rna-multiverse/...
+    if checkpoint_path.startswith('rna_benchmark/'):
+        docker_checkpoint_path = checkpoint_path.replace('rna_benchmark/', '/rna-multiverse/')
     else:
         docker_checkpoint_path = checkpoint_path  # 假设已经是容器内路径
 

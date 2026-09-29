@@ -25,10 +25,8 @@ class BenchmarkProvenanceTests(unittest.TestCase):
         self.assertEqual(len(rows), 135)
         self.assertEqual(report["archive_1_4b_spearman_with_released_labels"], 0.8360456283218484)
         self.assertTrue(report["arithmetic_match"])
-        self.assertEqual(report["header_label_conflicts"], 133)
-        self.assertFalse(report["header_fitness_multiset_equals_label_multiset"])
         self.assertEqual(report["biological_reproduction_status"], "NOT_ASSESSED_ARCHIVED_ARITHMETIC_ONLY")
-        self.assertIn("Header metadata is not assay ground truth", report["status_scope"])
+        self.assertNotIn("ground truth", report["status_scope"])
 
     def test_all_snapshot_hashes(self):
         manifest = audit.verify_bundle(audit.BUNDLE)

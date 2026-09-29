@@ -145,10 +145,13 @@ GRAY_COLOR = "#D3D3D3"
 
 def configure_plotting() -> None:
     font = PP.font_path()
-    if font.exists():
+    if font is not None:
         fm.fontManager.addfont(str(font))
         rcParams["font.family"] = "Arial"
-        rcParams["font.sans-serif"] = ["Arial"]
+        rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans", "sans-serif"]
+    else:
+        rcParams["font.family"] = "sans-serif"
+        rcParams["font.sans-serif"] = ["DejaVu Sans", "sans-serif"]
     rcParams["text.color"] = "black"
     rcParams["axes.labelcolor"] = "black"
     rcParams["xtick.color"] = "black"

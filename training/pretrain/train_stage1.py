@@ -23,6 +23,7 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 from training.common.base_trainer import BaseTrainer
+from training.workspace_paths import workspace_path
 
 # 配置基础日志系统
 logging.basicConfig(
@@ -42,7 +43,7 @@ class LineageStage1Trainer(BaseTrainer):
 
     @property
     def default_log_dir(self) -> str:
-        return '/rna-multiverse/results/lineage_stage1_output/logs'
+        return workspace_path('results', 'lineage_stage1_output', 'logs')
 
     @property
     def default_wandb_project(self) -> str:

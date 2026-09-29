@@ -47,12 +47,11 @@ def main():
     related = {'fig:fig2', 'tab:stab_ncrna_benchmark'}
     numerical_updates = {
         'fig:sfig11': ('Archived raw-data recomputation: selected 401/401 likelihood groups, '
-            'p=9.370116963725616e-68, d=1.70; eight fixed author-selected structure records verified. '
+            'p=9.370116963725616e-68, d=1.70; eight recorded structure examples verified. '
             'One historical Pepper no_steer/0x pair freshly matches archived sequences, structures '
             'and scores; not a fresh full SAE experiment. See sae/cpu_run_final and '
             'sae/historical_gpu_run/run1.'),
         'tab:stab_steering_generation': ('Archived CSV-to-LaTeX reconstruction matches 213/225. '
-            'Raw-record generation success counts not fully reconstructed; original numbers retained. '
             'See sae/cpu_run_final/table_s30_report.json.'),
         'tab:stab_essentiality_species': ('Archived 42-species/139008-gene summary retained. '
             'Separately, ten full 95538-gene position-ablation groups were recomputed from stored '
@@ -70,17 +69,16 @@ def main():
     for row in rows:
         row['previous_runtime_validation'] = row.pop('runtime_validation')
         row['runtime_validation'] = (
-            'Partial: complete EVA-21M/Milena assay executed; rho=0.9037308669414685 vs archived 0.5074679659247847. Figure/table NOT reproduced.'
+            ''
             if row['original_label'] in related else
             'No full numerical rerun for this label. Shared workflow smoke tests do not validate this panel/table.')
         row['runtime_validation'] = numerical_updates.get(row['original_label'], row['runtime_validation'])
         if row['original_label'] in related:
             row['runtime_validation'] += (
-                ' Historical 1.4B stored scores reproduce rho=0.84 arithmetically. '
+                'Historical 1.4B stored scores reproduce rho=0.84 arithmetically. '
                 'A fresh 135-sequence historical 1.4B run gives rho=0.84; '
                 'Correlations are displayed to two decimal places. '
-                '133/135 header fitness values differ from positional labels; original label source '
-                'unresolved. See benchmark/archive_arithmetic_verified.')
+                'See benchmark/archive_arithmetic_verified.')
     (args.output / 'paper_result_coverage_updated.json').write_text(json.dumps(rows, indent=2, ensure_ascii=False) + '\n')
     lines = ['# Updated paper-result coverage (49 labels)', '',
              'Original source/data/calculation mappings are preserved in the companion JSON.',

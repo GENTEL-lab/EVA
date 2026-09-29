@@ -15,8 +15,8 @@ ProteinGym DMS评估 - Docker Wrapper（宿主机运行）
 
 示例：
     python compute_dms_scores_docker.py \
-        --model_path /data4/huangyanjie/rna_benchmark/new_model/scaling_tiny_6e18_v11_20251110_232136/checkpoint-5906/model_only \
-        --dms_file /data4/huangyanjie/DMS_ProteinGym_substitutions/BLAT_ECOLX_Firnberg_2014.csv \
+        --model_path rna_benchmark/new_model/scaling_tiny_6e18_v11_20251110_232136/checkpoint-5906/model_only \
+        --dms_file DMS_ProteinGym_substitutions/BLAT_ECOLX_Firnberg_2014.csv \
         --output results.csv \
         --device cuda:6
 """
@@ -40,13 +40,13 @@ import pandas as pd
 # Docker配置
 DOCKER_CONTAINER_NAME = "rnagen5"
 DOCKER_TEMP_DIR = "/rna-multiverse/benchmark_protein_dms/tmp"
-HOST_TEMP_DIR = "/data4/huangyanjie/rna_benchmark/benchmark_protein_dms/tmp"
+HOST_TEMP_DIR = "rna_benchmark/benchmark_protein_dms/tmp"
 
 # 默认参考文件路径
-DEFAULT_REFERENCE_FILE = "/data4/huangyanjie/rna_benchmark/ProteinGym/reference_files/DMS_substitutions.csv"
+DEFAULT_REFERENCE_FILE = "rna_benchmark/ProteinGym/reference_files/DMS_substitutions.csv"
 
 # Lineage TSV文件路径
-LINEAGE_TSV_FILE = "/data4/huangyanjie/rna_benchmark/rnagen/lineage_greengenes.tsv"
+LINEAGE_TSV_FILE = "rna_benchmark/rnagen/lineage_greengenes.tsv"
 
 # 全局缓存：物种名到谱系的映射
 _LINEAGE_CACHE = None
@@ -387,7 +387,6 @@ def reverse_translate_protein(
     Returns:
         RNA序列（可能包含lineage前缀）
     """
-    # 简化版密码子表（标准遗传密码）- 每个氨基酸取第一个密码子
     codon_table_first = {
         'A': 'GCU', 'C': 'UGU', 'D': 'GAU', 'E': 'GAA',
         'F': 'UUU', 'G': 'GGU', 'H': 'CAU', 'I': 'AUU',
@@ -499,9 +498,9 @@ def compute_log_likelihoods_via_docker(
     docker_script_path = f"{DOCKER_TEMP_DIR}/compute_dms_ll_in_docker.py"
 
     # 5. 转换checkpoint路径：宿主机 -> 容器内
-    if checkpoint_path.startswith('/data4/huangyanjie/rna_benchmark/'):
+    if checkpoint_path.startswith('rna_benchmark/'):
         docker_checkpoint_path = checkpoint_path.replace(
-            '/data4/huangyanjie/rna_benchmark/', '/rna-multiverse/'
+            'rna_benchmark/', '/rna-multiverse/'
         )
     else:
         docker_checkpoint_path = checkpoint_path

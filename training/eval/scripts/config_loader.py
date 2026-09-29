@@ -152,7 +152,7 @@ class ConfigLoader:
             'clm_ratio': train_cfg.get('clm_ratio', 0.0),
             'task_ratios': train_cfg.get('task_ratios', [0.0, 0.0, 0.0]),
             'use_multitask': train_cfg.get('use_multitask_dataset', True),
-            'output_base_dir': '/rna-multiverse/training/eval',
+            'output_base_dir': str(Path(__file__).resolve().parents[1] / 'outputs'),
             'save_predictions': False,
             'compute_metrics': {
                 'perplexity': True,
@@ -256,10 +256,11 @@ class ConfigLoader:
         if not training_config:
             stage = ConfigLoader.auto_detect_stage(checkpoint_path)
             if stage:
+                repo_root = Path(__file__).resolve().parents[3]
                 config_map = {
-                    1: "/rna-multiverse/configs/stage1_classification_16gpu.yaml",
-                    2: "/rna-multiverse/configs/stage2_dual_mode_clm_16gpu.yaml",
-                    3: "/rna-multiverse/configs/stage3_dual_mode_generation_16gpu.yaml"
+                    1: str(repo_root / "training/configs/stage1_classification_16gpu.yaml"),
+                    2: str(repo_root / "training/configs/stage2_dual_mode_clm_16gpu.yaml"),
+                    3: str(repo_root / "training/configs/stage3_dual_mode_generation_16gpu.yaml"),
                 }
                 default_config_path = config_map.get(stage)
                 if default_config_path and Path(default_config_path).exists():

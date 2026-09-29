@@ -360,7 +360,10 @@ class GPUPoolManager:
                     elapsed = time.time() - gpu_info.start_time
 
                     # 尝试从日志文件获取真实batch进度
-                    log_file = f"/rna-multiverse/training/eval/logs/gpu_{gpu_id}/{gpu_info.current_checkpoint}.log"
+                    from training.workspace_paths import workspace_path
+                    log_file = workspace_path(
+                        "training", "eval", "logs", f"gpu_{gpu_id}", f"{gpu_info.current_checkpoint}.log"
+                    )
                     progress_info = self._parse_eval_progress_from_log(log_file)
 
                     if progress_info:
