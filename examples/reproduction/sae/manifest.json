@@ -360,8 +360,8 @@
     {
       "path": "archive/data/sae_feature_steering/figure_reproduction/figures/table/README.md",
       "source_path": "archive/data/sae_feature_steering/figure_reproduction/figures/table/README.md",
-      "size_bytes": 2087,
-      "sha256": "cd51bb3a878e3fc32ed628d04ca960147f25f31ac03acb310d90fed776a0ebe7"
+      "size_bytes": 2100,
+      "sha256": "92497aca551cdde9595d0b93db5be7396e6db0957ac077acfe76b8632aeeac58"
     },
     {
       "path": "archive/data/sae_feature_steering/figure_reproduction/figures/table/build_table.py",
@@ -390,14 +390,14 @@
     {
       "path": "archive/data/sae_feature_steering/figure_reproduction/scripts/create_figure_multi_rna_v3.py",
       "source_path": "archive/data/sae_feature_steering/figure_reproduction/scripts/create_figure_multi_rna_v3.py",
-      "size_bytes": 15470,
-      "sha256": "92bd4238a158a8f6c7423d6bbdafe9697205de8a27f15b908a0fcbc8ee8d994b"
+      "size_bytes": 15645,
+      "sha256": "36c4e1e83b520815cf12f6dfa285a6b9c4ab99c25baed122239c546988881b64"
     },
     {
       "path": "archive/data/sae_feature_steering/figure_reproduction/scripts/create_likelihood_causal_figure.py",
       "source_path": "archive/data/sae_feature_steering/figure_reproduction/scripts/create_likelihood_causal_figure.py",
-      "size_bytes": 9445,
-      "sha256": "723fa2a11323f542215639631f488ce0b80b13926dfa504a58b348b9ac0bfe52"
+      "size_bytes": 9458,
+      "sha256": "913116fd6488637f0300ada005f975b9148ffb8989529ed1ab56c9e20e3bd2c8"
     },
     {
       "path": "archive/notebooks/interpretability_analysis/sae_repro_release/configs/config_sae_l1_penalty_full_1400M.yaml",
