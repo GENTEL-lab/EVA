@@ -72,6 +72,17 @@ def test_ambiguous_weights(tmp_path):
         ModelLoader(str(tmp_path))
 
 
+def test_safetensors_loader_reads_vocab_size(tmp_path):
+    import torch
+    from safetensors.torch import save_file
+    from tools.utils.model import ModelLoader
+    (tmp_path / 'config.json').write_text('{}')
+    (tmp_path / 'tokenizer.json').write_text('{}')
+    save_file({'model.embed_tokens.weight': torch.zeros(114, 8)}, str(tmp_path / 'model.safetensors'))
+    loader = ModelLoader(str(tmp_path))
+    assert loader.get_vocab_size() == 114
+
+
 @pytest.mark.parametrize('seqs', [[''], [None]])
 def test_invalid_sequences(seqs):
     with pytest.raises(ValueError, match='nonempty'):

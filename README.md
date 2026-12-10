@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://www.nature.com/articles/s42256-026-01321-w"><img src="https://img.shields.io/badge/Paper-Nature_Machine_Intelligence-44789F?style=flat-square" alt="Paper in Nature Machine Intelligence"></a>
   <a href="https://app.tamarind.bio/tools/eva"><img src="https://img.shields.io/badge/Web_Server-Tamarind_Bio-0891B2?style=flat-square" alt="Run EVA on Tamarind Bio"></a>
+  <a href="https://colab.research.google.com/github/GENTEL-lab/EVA/blob/main/examples/notebooks/EVA_QuickStart_Colab.ipynb"><img src="https://img.shields.io/badge/Colab-Quick_Start-F9AB00?style=flat-square&logo=googlecolab&logoColor=white" alt="Open In Colab"></a>
   <a href="https://huggingface.co/GENTEL-Lab/EVA"><img src="https://img.shields.io/badge/Models-Hugging_Face-B88649?style=flat-square" alt="Models on Hugging Face"></a>
   <a href="https://huggingface.co/datasets/GENTEL-Lab/OpenRNA-v1-114M"><img src="https://img.shields.io/badge/Dataset-OpenRNA-657E76?style=flat-square" alt="OpenRNA dataset"></a>
   <a href="https://github.com/GENTEL-lab/EVA/actions/workflows/cpu.yml"><img src="https://github.com/GENTEL-lab/EVA/actions/workflows/cpu.yml/badge.svg?branch=main" alt="CPU checks on main"></a>
@@ -80,16 +81,16 @@ python3 scripts/reproduce_historical_benchmark.py \
 
 ### Model Zoo & Online Web Server
 
-- **No local GPU required:** Run `score`, `design`, `extend`, `infill`, and `evolve` online via [Tamarind Bio](https://app.tamarind.bio/tools/eva).
-- **Local checkpoints** ([Hugging Face](https://huggingface.co/GENTEL-Lab/EVA)):
+- **No local GPU required:** Run `score`, `design`, `extend`, `infill`, and `evolve` online via [Tamarind Bio](https://app.tamarind.bio/tools/eva), or try the [Google Colab Quick Start](https://colab.research.google.com/github/GENTEL-lab/EVA/blob/main/examples/notebooks/EVA_QuickStart_Colab.ipynb) (`EVA-21M`).
+- **Standalone SafeTensors Checkpoints** (or pinned paper-reproduction archive at [`GENTEL-Lab/EVA`](https://huggingface.co/GENTEL-Lab/EVA)):
 
 | Model | Architecture / Objective | Weight Size | Recommended Use |
 |---|---|---|---|
-| [`EVA_1.4B_GLM`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_1.4B_GLM) | 1.4B MoE · CLM + GLM | 3.06 GB | Primary model for conditional generation & infilling |
-| [`EVA_1.4B_CLM`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_1.4B_CLM) | 1.4B MoE · CLM | 3.06 GB | Zero-shot fitness scoring & autoregressive design |
-| [`EVA_437M`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_437M) | Dense · CLM + GLM | 1.01 GB | Mid-scale dense baseline & fine-tuning |
-| [`EVA_145M`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_145M) | Dense · CLM + GLM | 0.36 GB | Lightweight dense fine-tuning & ablation |
-| [`EVA_21M`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_21M) | Dense · CLM + GLM | 0.045 GB | Fast smoke testing & prototyping |
+| [`GENTEL-Lab/EVA-1.4B-GLM`](https://huggingface.co/GENTEL-Lab/EVA-1.4B-GLM) | 1.4B MoE · CLM + GLM | 3.06 GB | Primary model for conditional generation & infilling |
+| [`GENTEL-Lab/EVA-1.4B-CLM`](https://huggingface.co/GENTEL-Lab/EVA-1.4B-CLM) | 1.4B MoE · CLM | 3.06 GB | Zero-shot fitness scoring & autoregressive design |
+| [`GENTEL-Lab/EVA-437M`](https://huggingface.co/GENTEL-Lab/EVA-437M) | Dense · CLM + GLM | 1.01 GB | Mid-scale dense baseline & fine-tuning |
+| [`GENTEL-Lab/EVA-145M`](https://huggingface.co/GENTEL-Lab/EVA-145M) | Dense · CLM + GLM | 0.36 GB | Lightweight dense fine-tuning & ablation |
+| [`GENTEL-Lab/EVA-21M`](https://huggingface.co/GENTEL-Lab/EVA-21M) | Dense · CLM + GLM | 0.045 GB | Fast smoke testing & Colab prototyping |
 
 Minimal inference examples (inside the [Docker GPU runtime](docs/INSTALLATION.md)):
 

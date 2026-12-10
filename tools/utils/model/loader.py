@@ -44,8 +44,8 @@ class ModelLoader:
                 - tokenizer.json: Tokenizer configuration
                 - Model weights file: Supports the following naming conventions (by priority):
                   1. model_weights.pt (standard naming)
-                  2. Any .pt file containing 'model', 'checkpoint', 'weights' keywords
-                  3. Any .pt file in the directory
+                  2. model.safetensors (standard SafeTensors naming)
+                  3. Any single .pt or .safetensors file in the directory
             model_code_path: Model code directory path, defaults to eva/
                 Used to import EvaConfig, EvaForCausalLM, LineageRNATokenizer
         """
@@ -98,36 +98,47 @@ class ModelLoader:
         weights_file = self._find_weights_file()
         if weights_file is None:
             raise FileNotFoundError(
-                f"Checkpoint directory missing model weights file (.pt)\n"
+                f"Checkpoint directory missing model weights file (.pt or .safetensors)\n"
                 f"Directory: {self.checkpoint_path}\n"
-                f"Supported filenames: model_weights.pt or any .pt file"
+                f"Supported filenames: model_weights.pt, model.safetensors, or any single .pt/.safetensors file"
             )
 
     def _find_weights_file(self) -> Optional[Path]:
         """
         Find model weights file
 
-        Prioritizes model_weights.pt, if not found searches for .pt files in directory.
-        If multiple .pt files exist, prioritizes files containing 'model' or 'checkpoint' keywords.
+        Prioritizes model_weights.pt, then model.safetensors, then falls back to
+        a single .pt or .safetensors file in the directory.
 
         Returns:
             Weights file path, or None if not found
         """
-        # Prioritize standard naming
-        standard_path = self.checkpoint_path / 'model_weights.pt'
-        if standard_path.exists():
-            return standard_path
+        for standard_name in ('model_weights.pt', 'model.safetensors'):
+            standard_path = self.checkpoint_path / standard_name
+            if standard_path.exists():
+                return standard_path
 
-        # Search for all .pt files in directory
-        pt_files = list(self.checkpoint_path.glob('*.pt'))
+        # Search for .pt or .safetensors files in directory
+        weight_files = list(self.checkpoint_path.glob('*.pt')) + list(self.checkpoint_path.glob('*.safetensors'))
 
-        if not pt_files:
+        if not weight_files:
             return None
 
-        if len(pt_files) == 1:
-            return pt_files[0]
+        if len(weight_files) == 1:
+            return weight_files[0]
 
-        raise ValueError(f'Ambiguous checkpoint directory: {self.checkpoint_path}; provide model_weights.pt instead of selecting an arbitrary .pt file')
+        raise ValueError(f'Ambiguous checkpoint directory: {self.checkpoint_path}; provide model_weights.pt or model.safetensors instead of selecting an arbitrary weights file')
+
+    def _load_raw_weights(self, weights_file: Path) -> dict:
+        """Load raw checkpoint state_dict from .safetensors or .pt."""
+        if weights_file.suffix == '.safetensors':
+            from safetensors.torch import load_file
+            return load_file(str(weights_file), device='cpu')
+        return torch.load(
+            weights_file,
+            map_location='cpu',
+            weights_only=False
+        )
 
     def _extract_state_dict(self, weights: dict) -> dict:
         """
@@ -189,11 +200,7 @@ class ModelLoader:
 
         # Find and load weights
         weights_file = self._find_weights_file()
-        raw_weights = torch.load(
-            weights_file,
-            map_location='cpu',
-            weights_only=False
-        )
+        raw_weights = self._load_raw_weights(weights_file)
 
         # Extract state_dict (compatible with training checkpoint and pure weights file)
         weights = self._extract_state_dict(raw_weights)
@@ -233,11 +240,7 @@ class ModelLoader:
             Vocabulary size
         """
         weights_file = self._find_weights_file()
-        raw_weights = torch.load(
-            weights_file,
-            map_location='cpu',
-            weights_only=False
-        )
+        raw_weights = self._load_raw_weights(weights_file)
         weights = self._extract_state_dict(raw_weights)
         return weights['model.embed_tokens.weight'].shape[0]
 
