@@ -92,6 +92,21 @@
     "purpose": "Official legacy ESM source"
   },
   {
+    "id": "eva-website",
+    "url": "https://evabio.net/",
+    "purpose": "EVA project website"
+  },
+  {
+    "id": "tamarind-eva",
+    "url": "https://app.tamarind.bio/tools/eva",
+    "purpose": "Tamarind Bio hosted EVA cloud inference tool"
+  },
+  {
+    "id": "nmi-paper",
+    "url": "https://www.nature.com/articles/s42256-026-01321-w",
+    "purpose": "Nature Machine Intelligence publication"
+  },
+  {
     "id": "progen3",
     "url": "https://api.github.com/repos/Profluent-AI/progen3",
     "purpose": "Official source"

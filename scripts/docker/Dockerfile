@@ -1,4 +1,4 @@
-# RNAVerse Docker Image
+# EVA Docker Image
 # Base: official PyTorch image (CUDA 12.4, Python 3.11, PyTorch 2.5.1).
 # The 'devel' variant provides nvcc and CUDA headers, required to build
 # grouped-gemm / stanford-stk / MegaBlocks CUDA extensions from source.

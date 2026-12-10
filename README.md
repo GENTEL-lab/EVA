@@ -7,7 +7,8 @@
 <p align="center"><b>A Long-Context Generative Foundation Model for Versatile RNA Design</b></p>
 
 <p align="center">
-  <a href="https://www.biorxiv.org/content/10.64898/2026.03.17.712398v1"><img src="https://img.shields.io/badge/Paper-bioRxiv-44789F?style=flat-square" alt="Paper on bioRxiv"></a>
+  <a href="https://www.nature.com/articles/s42256-026-01321-w"><img src="https://img.shields.io/badge/Paper-Nature_Machine_Intelligence-44789F?style=flat-square" alt="Paper in Nature Machine Intelligence"></a>
+  <a href="https://app.tamarind.bio/tools/eva"><img src="https://img.shields.io/badge/Web_Server-Tamarind_Bio-0891B2?style=flat-square" alt="Run EVA on Tamarind Bio"></a>
   <a href="https://huggingface.co/GENTEL-Lab/EVA"><img src="https://img.shields.io/badge/Models-Hugging_Face-B88649?style=flat-square" alt="Models on Hugging Face"></a>
   <a href="https://huggingface.co/datasets/GENTEL-Lab/OpenRNA-v1-114M"><img src="https://img.shields.io/badge/Dataset-OpenRNA-657E76?style=flat-square" alt="OpenRNA dataset"></a>
   <a href="https://github.com/GENTEL-lab/EVA/actions/workflows/cpu.yml"><img src="https://github.com/GENTEL-lab/EVA/actions/workflows/cpu.yml/badge.svg?branch=main" alt="CPU checks on main"></a>
@@ -16,11 +17,17 @@
 
 <p align="center">
   <a href="#start-here">Get started</a> &nbsp; · &nbsp;
+  <a href="https://app.tamarind.bio/tools/eva">Web Server</a> &nbsp; · &nbsp;
+  <a href="#model-zoo">Model Zoo</a> &nbsp; · &nbsp;
   <a href="#reproducing-the-paper">Reproduce the paper</a> &nbsp; · &nbsp;
   <a href="#documentation">Documentation</a> &nbsp; · &nbsp;
   <a href="https://evabio.net/">Website</a> &nbsp; · &nbsp;
   <a href="#citation">Cite EVA</a>
 </p>
+
+> **News**
+> - **2026-11:** EVA is published in [*Nature Machine Intelligence*](https://www.nature.com/articles/s42256-026-01321-w) (`DOI: 10.1038/s42256-026-01321-w`).
+> - **Online Web Server:** Run EVA (`score`, `design`, `extend`, `infill`, `evolve`) with zero local GPU setup on [Tamarind Bio](https://app.tamarind.bio/tools/eva).
 
 EVA brings RNA sequence scoring and conditional sequence modeling into one
 framework, with public model code, checkpoints and selected paper reproduction
@@ -63,10 +70,35 @@ workflows. Model weights and large datasets are downloaded separately.
 A first result with Python's standard library:
 
 ```bash
-git clone https://github.com/GENTEL-Lab/EVA.git
+git clone https://github.com/GENTEL-lab/EVA.git
 cd EVA
 python3 scripts/reproduce_historical_benchmark.py \
   --artifact-only --output results/milena_stored
+```
+
+<a id="model-zoo"></a>
+
+### Model Zoo & Online Web Server
+
+- **No local GPU required:** Run `score`, `design`, `extend`, `infill`, and `evolve` online via [Tamarind Bio](https://app.tamarind.bio/tools/eva).
+- **Local checkpoints** ([Hugging Face](https://huggingface.co/GENTEL-Lab/EVA)):
+
+| Model | Architecture / Objective | Weight Size | Recommended Use |
+|---|---|---|---|
+| [`EVA_1.4B_GLM`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_1.4B_GLM) | 1.4B MoE · CLM + GLM | 3.06 GB | Primary model for conditional generation & infilling |
+| [`EVA_1.4B_CLM`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_1.4B_CLM) | 1.4B MoE · CLM | 3.06 GB | Zero-shot fitness scoring & autoregressive design |
+| [`EVA_437M`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_437M) | Dense · CLM + GLM | 1.01 GB | Mid-scale dense baseline & fine-tuning |
+| [`EVA_145M`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_145M) | Dense · CLM + GLM | 0.36 GB | Lightweight dense fine-tuning & ablation |
+| [`EVA_21M`](https://huggingface.co/GENTEL-Lab/EVA/tree/main/EVA_21M) | Dense · CLM + GLM | 0.045 GB | Fast smoke testing & prototyping |
+
+Minimal inference examples (inside the [Docker GPU runtime](docs/INSTALLATION.md)):
+
+```bash
+# Zero-shot sequence scoring
+eva-predict --checkpoint checkpoint/EVA_1.4B_CLM --input examples/data/test_data/sample.fasta --output results/scores.json
+
+# Conditional RNA generation
+eva-generate --checkpoint checkpoint/EVA_1.4B_GLM --rna_type mRNA --taxid 9606 --num_samples 5 --output results/generated.fasta
 ```
 
 **Expected:** 135 stored predictions, Spearman **0.84**, exit code `0`.
@@ -194,8 +226,21 @@ source checkout for training, notebooks and paper-reproduction inputs.
 
 ## Citation
 
-Cite the paper and the exact Git commit used in your work. Software citation
-metadata are available in [CITATION.cff](CITATION.cff).
+If you use EVA or OpenRNA-v1 in your research, please cite our *Nature Machine Intelligence* paper and the exact Git commit used in your work. Software citation metadata are available in [CITATION.cff](CITATION.cff).
+
+```bibtex
+@article{huang2026eva,
+  title = {A long-context generative foundation model for versatile RNA design},
+  author = {Huang, Yanjie and Lv, Guangye and Gao, Ziheng and Cheng, Anyue and Xie, Wei and Chen, Mengyan and Wang, Zining and Wang, Junxi and Ma, Xinyi and Huang, Yijun and Xia, Yunpeng and Liu, Weijin and Tang, Yueyang and Shi, Qingya and Wang, Jiahao and Zhao, Lu and Cai, Yifang and Chen, Jack X. and Yang, Yi and Zheng, Shuangjia},
+  journal = {Nature Machine Intelligence},
+  volume = {8},
+  number = {11},
+  pages = {1697--1717},
+  year = {2026},
+  doi = {10.1038/s42256-026-01321-w},
+  url = {https://www.nature.com/articles/s42256-026-01321-w}
+}
+```
 
 The **v1.2.1** source archive is available from the
 [versioned GitHub release](https://github.com/GENTEL-lab/EVA/releases/tag/v1.2.1)

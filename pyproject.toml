@@ -53,7 +53,9 @@ notebook = [
 
 [project.urls]
 Homepage = "https://evabio.net/"
-Repository = "https://github.com/GENTEL-Lab/EVA"
+WebServer = "https://app.tamarind.bio/tools/eva"
+Paper = "https://www.nature.com/articles/s42256-026-01321-w"
+Repository = "https://github.com/GENTEL-lab/EVA"
 Model = "https://huggingface.co/GENTEL-Lab/EVA"
 Dataset = "https://huggingface.co/datasets/GENTEL-Lab/OpenRNA-v1-114M"
 

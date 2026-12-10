@@ -7,5 +7,57 @@ authors:
 version: 1.2.1
 doi: 10.6084/m9.figshare.33490096.v4
 date-released: "2026-09-09"
-repository-code: "https://github.com/GENTEL-Lab/EVA"
+repository-code: "https://github.com/GENTEL-lab/EVA"
 license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "A long-context generative foundation model for versatile RNA design"
+  authors:
+    - family-names: Huang
+      given-names: Yanjie
+    - family-names: Lv
+      given-names: Guangye
+    - family-names: Gao
+      given-names: Ziheng
+    - family-names: Cheng
+      given-names: Anyue
+    - family-names: Xie
+      given-names: Wei
+    - family-names: Chen
+      given-names: Mengyan
+    - family-names: Wang
+      given-names: Zining
+    - family-names: Wang
+      given-names: Junxi
+    - family-names: Ma
+      given-names: Xinyi
+    - family-names: Huang
+      given-names: Yijun
+    - family-names: Xia
+      given-names: Yunpeng
+    - family-names: Liu
+      given-names: Weijin
+    - family-names: Tang
+      given-names: Yueyang
+    - family-names: Shi
+      given-names: Qingya
+    - family-names: Wang
+      given-names: Jiahao
+    - family-names: Zhao
+      given-names: Lu
+    - family-names: Cai
+      given-names: Yifang
+    - family-names: Chen
+      given-names: Jack X.
+    - family-names: Yang
+      given-names: Yi
+    - family-names: Zheng
+      given-names: Shuangjia
+  journal: "Nature Machine Intelligence"
+  volume: 8
+  issue: 11
+  start: 1697
+  end: 1717
+  year: 2026
+  doi: 10.1038/s42256-026-01321-w
+  url: "https://www.nature.com/articles/s42256-026-01321-w"
